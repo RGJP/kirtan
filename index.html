@@ -296,19 +296,21 @@
     padding: 0 .2rem .75rem; line-height: 1.3;
     position: relative; padding-right: 2.6rem;
   }
-  /* ---------- Favoris (cœur, mémorisé dans le navigateur) ---------- */
+  /* ---------- Ma liste (bouton +, mémorisé dans le navigateur) ---------- */
   .fav {
     position: absolute; top: .05rem; right: 0; width: 34px; height: 34px; padding: 0;
     border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--ink-soft);
     display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
     transition: color .25s, transform .25s;
   }
-  .fav svg { width: 19px; height: 19px; overflow: visible; }
-  .fav path { fill: transparent; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; transition: fill .25s; }
+  .fav svg { width: 20px; height: 20px; overflow: visible; }
+  .fav path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: opacity .25s, transform .25s; transform-origin: 12px 12px; }
+  .fav .ic-check { opacity: 0; transform: scale(.6); }
+  .fav[aria-pressed="true"] .ic-plus { opacity: 0; transform: rotate(90deg) scale(.6); }
+  .fav[aria-pressed="true"] .ic-check { opacity: 1; transform: none; }
   .fav:hover, .fav:focus-visible { color: var(--accent); }
   .fav:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .fav[aria-pressed="true"] { color: var(--accent); }
-  .fav[aria-pressed="true"] path { fill: currentColor; }
   .fav.pop { animation: fav-pop .4s ease; }
   @keyframes fav-pop { 40% { transform: scale(1.3); } }
   @media (prefers-reduced-motion: reduce) { .fav.pop { animation: none; } }
@@ -719,7 +721,8 @@
   }
   .mini-seek input::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 0; }
   .mini-seek input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-  body.has-mini footer { padding-bottom: 7rem; }
+  body.has-mini footer, body.has-ml footer { padding-bottom: 7rem; }
+  body.has-mini.has-ml footer { padding-bottom: 10rem; }
   @media (max-width: 560px) {
     .mini { gap: .6rem; padding: .5rem .65rem .5rem .55rem; border-radius: 16px; }
     .mini .play { width: 36px; height: 36px; }
@@ -728,6 +731,31 @@
     .mini-actions .acc-btn { font-size: 0; gap: 0; padding: .25rem; }
   }
   @media (prefers-reduced-motion: reduce) { .mini { transition: none; } }
+  /* ---------- Bouton flottant « Liste » (au-dessus du mini-lecteur) ---------- */
+  .ml-fab {
+    position: fixed; z-index: 61;
+    right: max(12px, calc((100% - 680px) / 2)); bottom: max(12px, env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: .5rem; padding: .5rem .95rem .5rem .8rem; border-radius: 999px;
+    font: 400 .7rem/1 "Mulish", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #f6efe2; cursor: pointer;
+    background: linear-gradient(135deg, #243a70, #15214a); border: 1px solid rgba(236,214,166,.22);
+    box-shadow: 0 12px 30px -10px rgba(14,22,52,.6), 0 4px 10px -4px rgba(14,22,52,.38);
+    transition: bottom .28s ease, transform .28s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ml-fab[hidden] { display: none; }
+  body.has-mini .ml-fab { bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--mini-h, 70px) + 10px); }
+  .ml-fab svg { width: 15px; height: 15px; color: #d99550; }
+  .ml-fab .ml-count {
+    min-width: 1.6em; height: 1.6em; padding: 0 .35em; box-sizing: border-box; border-radius: 999px; display: grid; place-items: center;
+    background: #d99550; color: #15214a; font-weight: 700; letter-spacing: 0; font-size: .66rem;
+  }
+  .ml-fab:hover, .ml-fab:focus-visible { transform: translateY(-2px); }
+  .ml-fab:focus-visible { outline: 2px solid #d99550; outline-offset: 3px; }
+  .ml-fab.pop .ml-count { animation: fav-pop .4s ease; }
+  .ml .players { grid-template-columns: 1fr; }
+  .ml-empty { color: var(--ink-soft); font-size: .95rem; line-height: 1.6; margin: .5rem auto 0; max-width: 34ch; }
+  .ml-hint { margin: 1.6rem auto 0; max-width: 34ch; font-size: .85rem; line-height: 1.55; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { .ml-fab { transition: none; } }
   footer .f-name { font-family: "Accents FR", "Cormorant Garamond", serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 1px; color: var(--ink); line-height: 1.2; }
   footer .f-skt { font-family: "Tiro Devanagari Sanskrit", serif; font-size: 1.25rem; color: var(--accent); line-height: 1.4; }
   footer .f-tag { font-size: .8rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--tag-ink); }
@@ -2127,6 +2155,19 @@
   </div>
 </div>
 
+<!-- Ma liste : chants choisis avec le bouton + (mémorisés dans le navigateur) -->
+<button class="ml-fab" id="ml-open" type="button" aria-haspopup="dialog" title="Ma liste de chants" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="currentColor"><circle cx="2" cy="4" r="1.1"/><circle cx="2" cy="8" r="1.1"/><circle cx="2" cy="12" r="1.1"/></g></svg><span>Liste</span><span class="ml-count">0</span></button>
+<div class="roll ml" id="ml" role="dialog" aria-modal="true" aria-labelledby="ml-title" hidden>
+  <div class="roll-panel">
+    <button class="roll-close" type="button" aria-label="Fermer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <p class="acc-kicker">Ma liste</p>
+    <h2 id="ml-title">Liste</h2>
+    <div class="players" id="ml-list"></div>
+    <p class="ml-empty" hidden>Votre liste est vide. Touchez le + d&rsquo;un chant pour l&rsquo;ajouter.</p>
+    <p class="ml-hint">Les chants s&rsquo;enchaînent dans l&rsquo;ordre de la liste, gardée dans ce navigateur.</p>
+  </div>
+</div>
+
 <!-- Paroles d'un chant (fichiers paroles/<id>.txt) -->
 <div class="roll lyr-ov" id="lyr" role="dialog" aria-modal="true" aria-labelledby="lyr-title" hidden>
   <div class="roll-panel lyr-panel">
@@ -2205,7 +2246,11 @@
       void mini.offsetWidth;
       mini.classList.add('show');
       document.body.classList.add('has-mini');
+      miniH();
     }
+    // hauteur du mini-lecteur : le bouton « Liste » se place juste au-dessus
+    function miniH() { if (!mini.hidden) document.body.style.setProperty('--mini-h', mini.offsetHeight + 'px'); }
+    window.addEventListener('resize', miniH);
     function paint(card, t) {
       var r = card.querySelector('input');
       r.value = t;
@@ -2390,7 +2435,7 @@
     var om = document.querySelector('.rep-om'), roll = document.getElementById('roll'),
         list = document.getElementById('roll-list'), taps = 0, last = 0;
     function syncLock() {
-      document.documentElement.classList.toggle('roll-lock', !(roll.hidden && acc.hidden && lyr.hidden && jb.hidden));
+      document.documentElement.classList.toggle('roll-lock', !(roll.hidden && acc.hidden && lyr.hidden && jb.hidden && ml.hidden));
     }
     function stopRoll() {
       if (cur && roll.contains(cur)) {
@@ -2478,14 +2523,14 @@
       row.appendChild(b);
       b = document.createElement('button');
       b.type = 'button'; b.className = 'fav'; b.setAttribute('aria-pressed', 'false');
-      b.setAttribute('aria-label', 'Ajouter ' + card.querySelector('.chant-title').textContent + ' aux favoris');
-      b.title = 'Ajouter aux favoris';
-      b.innerHTML = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5 C5 15.6 1.5 11.9 1.5 7.6 1.5 4.3 4 1.8 7.1 1.8 c2 0 3.7 1.1 4.9 2.8 1.2-1.7 2.9-2.8 4.9-2.8 3.1 0 5.6 2.5 5.6 5.8 0 4.3-3.5 8-10.5 12.9z"/></svg>';
+      b.setAttribute('aria-label', 'Ajouter ' + card.querySelector('.chant-title').textContent + ' à ma liste');
+      b.title = 'Ajouter à ma liste';
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-plus" d="M12 4.5v15M4.5 12h15"/><path class="ic-check" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
       card.querySelector('figcaption').appendChild(b);
     });
 
-    // Favoris : liste d'ids dans localStorage, cœurs synchronisés (aussi dans le tirage et le kirtan en continu)
-    var favs = [];
+    // Ma liste : ids dans localStorage (clé « favs »), boutons + synchronisés (aussi dans le tirage et le kirtan en continu)
+    var favs = [], mlFab = document.getElementById('ml-open');
     try { favs = JSON.parse(localStorage.getItem('favs') || '[]'); if (!Array.isArray(favs)) favs = []; } catch (err) { favs = []; }
     function favPaint() {
       document.querySelectorAll('.chant[data-id]').forEach(function (card) {
@@ -2494,9 +2539,13 @@
         if (!h) return;
         var title = card.querySelector('.chant-title').textContent;
         h.setAttribute('aria-pressed', on);
-        h.setAttribute('aria-label', (on ? 'Retirer ' + title + ' des favoris' : 'Ajouter ' + title + ' aux favoris'));
-        h.title = on ? 'Retirer des favoris' : 'Ajouter aux favoris';
+        h.setAttribute('aria-label', (on ? 'Retirer ' + title + ' de ma liste' : 'Ajouter ' + title + ' à ma liste'));
+        h.title = on ? 'Retirer de ma liste' : 'Ajouter à ma liste';
       });
+      mlFab.hidden = !favs.length;
+      mlFab.querySelector('.ml-count').textContent = favs.length;
+      mlFab.setAttribute('aria-label', 'Ma liste (' + favs.length + ' chant' + (favs.length > 1 ? 's' : '') + ')');
+      document.body.classList.toggle('has-ml', favs.length > 0);
     }
     document.addEventListener('click', function (e) {
       var h = e.target.closest && e.target.closest('.fav'), card = h && cardOf(h);
@@ -2505,7 +2554,50 @@
       if (i >= 0) favs.splice(i, 1); else favs.push(id);
       try { localStorage.setItem('favs', JSON.stringify(favs)); } catch (err) {}
       favPaint();
-      if (i < 0) { h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); }
+      if (i < 0) {
+        h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
+        mlFab.classList.remove('pop'); void mlFab.offsetWidth; mlFab.classList.add('pop');
+      }
+    });
+
+    // Fenêtre « Liste » : copies des chants choisis, jouées l'une après l'autre
+    var ml = document.getElementById('ml'), mlBox = document.getElementById('ml-list');
+    function mlRender() {
+      var keep = cur && mlBox.contains(cur) ? cur : null;
+      mlBox.textContent = '';
+      favs.forEach(function (id) {
+        if (keep && keep.dataset.id === id) { mlBox.appendChild(keep); return; }
+        var card = findMainCard(id);
+        if (!card) return;
+        var c = card.cloneNode(true);
+        c.classList.remove('active', 'playing', 'loading', 'found');
+        c.querySelector('.play').removeAttribute('aria-pressed');
+        paint(c, secs(c.dataset.start));
+        mlBox.appendChild(c);
+      });
+      if (keep && !mlBox.contains(keep)) stopCurrent();
+      ml.querySelector('.ml-empty').hidden = mlBox.children.length > 0;
+      favPaint();
+    }
+    function openMl() {
+      mlRender();
+      ml.hidden = false; ml.classList.add('open'); ml.scrollTop = 0;
+      syncLock();
+      ml.querySelector('.roll-close').focus({ preventScroll: true });
+    }
+    function closeMl() {
+      ml.classList.remove('open'); ml.hidden = true;
+      syncLock();
+      if (!mlFab.hidden) mlFab.focus({ preventScroll: true });
+    }
+    mlFab.addEventListener('click', openMl);
+    ml.querySelector('.roll-close').addEventListener('click', closeMl);
+    ml.addEventListener('click', function (e) { if (e.target === ml) closeMl(); });
+    audio.addEventListener('ended', function () {
+      if (!cur || !mlBox.contains(cur)) return;
+      var n = cur.nextElementSibling;
+      while (n && favs.indexOf(n.dataset.id) < 0) n = n.nextElementSibling;
+      if (n) select(n);
     });
     favPaint();
 
@@ -2787,6 +2879,7 @@
       if (!lyr.hidden) closeLyr();
       else if (!acc.hidden) closeAcc();
       else if (!jb.hidden) closeJb();
+      else if (!ml.hidden) closeMl();
       else if (!roll.hidden) closeRoll();
     });
 
