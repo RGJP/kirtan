@@ -25,7 +25,9 @@
 <meta name="twitter:image" content="https://rgjp.github.io/kirtan/og-lotus.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:wght@400&family=Tiro+Devanagari+Sanskrit&family=Mulish:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Tiro+Devanagari+Sanskrit&family=Mulish:wght@300;400&display=swap" rel="stylesheet">
+<!-- Logo « Ānanda Saṅgam » seulement : Cormorant (son Ā est mieux dessiné) -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gotu&text=%E0%A5%90&display=swap" rel="stylesheet">
 <script>
   // Cache la page jusqu'à ce que les polices soient prêtes, puis affiche tout d'un coup.
@@ -41,13 +43,6 @@
   })();
 </script>
 <style>
-  /* Accents français réguliers : Cormorant dessine des accents très inclinés/irréguliers,
-     on prend seulement les lettres accentuées dans EB Garamond */
-  @font-face {
-    font-family: "Accents FR"; font-style: normal; font-weight: 300 450; font-display: swap;
-    src: url(https://fonts.gstatic.com/s/ebgaramond/v33/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2) format("woff2");
-    unicode-range: U+C0, U+C2, U+C8-CB, U+CE-CF, U+D4, U+D9, U+DB-DC, U+E0, U+E2, U+E8-EB, U+EE-EF, U+F4, U+F9, U+FB-FC;
-  }
   :root {
     --bg: #fbf8f2;
     --bg-soft: #f5efe4;
@@ -116,7 +111,7 @@
   .ins .faint { opacity: .45; }
 
   .word {
-    font-family: "Accents FR", "Cormorant Garamond", serif; font-weight: 500;
+    font-family: "Cormorant Garamond", "EB Garamond", serif; font-weight: 500;
     font-size: 88px; letter-spacing: 2px; fill: var(--ink);
   }
   .skt { font-family: "Tiro Devanagari Sanskrit", serif; font-size: 50px; fill: var(--accent); }
@@ -263,7 +258,7 @@
 
   .chants { background: var(--bg-soft); }
   h2 {
-    font-family: "Accents FR", "Cormorant Garamond", serif; font-weight: 300;
+    font-family: "EB Garamond", serif; font-weight: 400;
     font-size: clamp(2.1rem, 5vw, 2.8rem); letter-spacing: 1px;
     text-align: center; margin: 0 0 .8rem;
   }
@@ -274,8 +269,8 @@
   .rep-om { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: default; }
   .rep-om svg { width: 100%; height: 100%; }
   .rep-om span { font-family: "Gotu", "Nirmala UI", serif; font-size: 3rem; line-height: 1; }
-  .chants .wrap-wide > h2, .events h2 {
-    font-family: "EB Garamond", "Cormorant Garamond", serif; font-weight: 400;
+  .chants .wrap-wide > h2, .events h2, #ml-title {
+    font-family: "EB Garamond", serif; font-weight: 400;
     letter-spacing: .5px;
   }
   .lede {
@@ -315,7 +310,7 @@
   @keyframes fav-pop { 40% { transform: scale(1.3); } }
   @media (prefers-reduced-motion: reduce) { .fav.pop { animation: none; } }
   .chant-title {
-    font-family: "Accents FR", "Cormorant Garamond", serif; font-weight: 500;
+    font-family: "EB Garamond", serif; font-weight: 500;
     font-size: 1.35rem; color: var(--ink);
   }
   .chant-artist {
@@ -423,7 +418,7 @@
     padding: .5rem .75rem; border-radius: 9px; cursor: pointer; line-height: 1.25;
   }
   .find-list li[aria-selected="true"] { background: var(--bg-soft); }
-  .find-list .t { font-family: "Accents FR", "Cormorant Garamond", serif; font-weight: 500; font-size: 1.15rem; color: var(--ink); }
+  .find-list .t { font-family: "EB Garamond", serif; font-weight: 500; font-size: 1.15rem; color: var(--ink); }
   .find-list .a { font-size: .66rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-soft); }
   .find-list .l { font-size: .8rem; font-style: italic; color: var(--ink-soft); margin-top: .15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .find-list .none { cursor: default; font-size: .9rem; color: var(--ink-soft); }
@@ -486,7 +481,7 @@
     -webkit-mask: var(--i-play) center / contain no-repeat; mask: var(--i-play) center / contain no-repeat;
   }
   .jb-txt { display: flex; flex-direction: column; gap: 3px; }
-  .jb-t1 { font: 400 1.25rem/1.1 "EB Garamond", "Cormorant Garamond", serif; color: var(--ink); transition: color .3s; }
+  .jb-t1 { font: 400 1.25rem/1.1 "EB Garamond", serif; color: var(--ink); transition: color .3s; }
   .jb-t2 { font: 400 .78rem/1.2 "Mulish", sans-serif; color: var(--ink-soft); }
   .jb-btn:hover .jb-play, .jb-btn:focus-visible .jb-play { transform: scale(1.06); filter: brightness(1.06); }
   .jb-btn:hover .jb-t1, .jb-btn:focus-visible .jb-t1 { color: var(--accent); }
@@ -681,7 +676,7 @@
   .mini-go:hover .mini-title, .mini-go:focus-visible .mini-title { color: var(--brass); }
   .mini-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   .mini-title {
-    font-family: "Accents FR", "Cormorant Garamond", serif; font-weight: 500;
+    font-family: "EB Garamond", serif; font-weight: 500;
     font-size: 1.15rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     transition: color .25s;
   }
@@ -756,9 +751,13 @@
   .ml .chant { transition: opacity .28s ease, transform .28s ease; }
   .ml .chant.ml-out { opacity: 0; transform: translateX(14px); pointer-events: none; }
   .ml-empty { color: var(--ink-soft); font-size: .95rem; line-height: 1.6; margin: .5rem auto 0; max-width: 34ch; }
+  .ml-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.8rem; }
+  .ml-actions[hidden], .ml-actions .fb-btn[hidden] { display: none; }
+  .ml-actions .fb-btn { font: inherit; font-size: .9rem; cursor: pointer; }
+  .ml-actions .fb-btn.copied { color: var(--accent); }
   .ml-hint { margin: 1.6rem auto 0; max-width: 34ch; font-size: .85rem; line-height: 1.55; color: var(--ink-soft); }
   @media (prefers-reduced-motion: reduce) { .ml-fab { transition: none; } }
-  footer .f-name { font-family: "Accents FR", "Cormorant Garamond", serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 1px; color: var(--ink); line-height: 1.2; }
+  footer .f-name { font-family: "EB Garamond", serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 1px; color: var(--ink); line-height: 1.2; }
   footer .f-skt { font-family: "Tiro Devanagari Sanskrit", serif; font-size: 1.25rem; color: var(--accent); line-height: 1.4; }
   footer .f-tag { font-size: .8rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--tag-ink); }
 
@@ -2166,6 +2165,10 @@
     <h2 id="ml-title">Liste</h2>
     <div class="players" id="ml-list"></div>
     <p class="ml-empty" hidden>Votre liste est vide. Touchez le + d&rsquo;un chant pour l&rsquo;ajouter.</p>
+    <div class="ml-actions">
+      <button class="fb-btn ml-share" type="button" title="Envoyer cette liste à quelqu&rsquo;un"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></g></svg><span>Partager la liste</span></button>
+      <button class="fb-btn ml-keep" type="button" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ajouter à ma liste</span></button>
+    </div>
     <p class="ml-hint">Les chants s&rsquo;enchaînent dans l&rsquo;ordre de la liste, gardée dans ce navigateur.</p>
   </div>
 </div>
@@ -2559,11 +2562,14 @@
       if (i < 0) {
         h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
         mlFab.classList.remove('pop'); void mlFab.offsetWidth; mlFab.classList.add('pop');
-      } else if (mlBox.contains(card)) mlRemove(card);
+      } else if (mlBox.contains(card) && !mlShared) mlRemove(card);
     });
 
     // Fenêtre « Liste » : copies des chants choisis, jouées l'une après l'autre
     var ml = document.getElementById('ml'), mlBox = document.getElementById('ml-list'), mlAfter = null;
+    // Liste reçue par lien (#liste=id1,id2,…) : affichée telle quelle, sans toucher à la liste perso
+    var mlShared = null;
+    function mlIds() { return mlShared || favs; }
     // retiré depuis la fenêtre : la carte disparaît tout de suite (le chant en cours continue, puis la liste reprend)
     function mlRemove(card) {
       if (card === cur) mlAfter = card.nextElementSibling;
@@ -2579,7 +2585,7 @@
     function mlRender() {
       var keep = cur && mlBox.contains(cur) ? cur : null;
       mlBox.textContent = '';
-      favs.forEach(function (id) {
+      mlIds().forEach(function (id) {
         if (keep && keep.dataset.id === id) { mlBox.appendChild(keep); return; }
         var card = findMainCard(id);
         if (!card) return;
@@ -2591,9 +2597,23 @@
       });
       if (keep && !mlBox.contains(keep)) stopCurrent();
       ml.querySelector('.ml-empty').hidden = mlBox.children.length > 0;
+      var n = mlBox.children.length, keep = ml.querySelector('.ml-keep');
+      ml.querySelector('.acc-kicker').textContent = mlShared ? 'Liste partagée' : 'Ma liste';
+      ml.querySelector('#ml-title').textContent = mlShared ? n + ' chant' + (n > 1 ? 's' : '') + ' suggéré' + (n > 1 ? 's' : '') : 'Liste';
+      ml.querySelector('.ml-share').hidden = !!mlShared || !n;
+      keep.hidden = !mlShared || !n;
+      if (mlShared) {
+        var all = mlShared.every(function (id) { return favs.indexOf(id) >= 0; });
+        keep.disabled = all;
+        keep.querySelector('span').textContent = all ? 'Déjà dans ma liste' : 'Ajouter à ma liste';
+      }
+      ml.querySelector('.ml-hint').innerHTML = mlShared
+        ? 'Quelqu&rsquo;un vous suggère ces chants. Ils s&rsquo;enchaînent dans l&rsquo;ordre&nbsp;; « Ajouter à ma liste » les garde dans ce navigateur.'
+        : 'Les chants s&rsquo;enchaînent dans l&rsquo;ordre de la liste, gardée dans ce navigateur.';
       favPaint();
     }
     function openMl() {
+      mlShared = null;
       mlRender();
       ml.hidden = false; ml.classList.add('open'); ml.scrollTop = 0;
       syncLock();
@@ -2601,6 +2621,10 @@
     }
     function closeMl() {
       ml.classList.remove('open'); ml.hidden = true;
+      if (mlShared) {
+        mlShared = null;
+        if (/^#liste=/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+      }
       syncLock();
       if (!mlFab.hidden) mlFab.focus({ preventScroll: true });
     }
@@ -2614,9 +2638,43 @@
       else if (mlAfter && mlAfter.parentNode === mlBox && !document.contains(cur)) n = mlAfter;
       else return;
       mlAfter = null;
-      while (n && favs.indexOf(n.dataset.id) < 0) n = n.nextElementSibling;
+      while (n && mlIds().indexOf(n.dataset.id) < 0) n = n.nextElementSibling;
       if (n) select(n);
     });
+    function mlLink() {
+      return location.href.split('#')[0] + '#liste=' + favs.map(encodeURIComponent).join(',');
+    }
+    ml.querySelector('.ml-share').addEventListener('click', function () {
+      var b = this, label = b.querySelector('span'), url = mlLink();
+      function done(txt) {
+        clearTimeout(b._t); b.classList.add('copied'); label.textContent = txt;
+        b._t = setTimeout(function () { b.classList.remove('copied'); label.textContent = 'Partager la liste'; }, 2200);
+      }
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: 'Ma liste de kirtan', text: favs.length + ' chant' + (favs.length > 1 ? 's' : '') + ' à essayer', url: url })
+          .catch(function (err) { if (!err || err.name !== 'AbortError') copyText(url).then(function () { done('Lien copié'); }); });
+      } else copyText(url).then(function () { done('Lien copié'); });
+    });
+    ml.querySelector('.ml-keep').addEventListener('click', function () {
+      if (!mlShared) return;
+      mlShared.forEach(function (id) { if (favs.indexOf(id) < 0) favs.push(id); });
+      try { localStorage.setItem('favs', JSON.stringify(favs)); } catch (err) {}
+      mlRender();
+      mlFab.classList.remove('pop'); void mlFab.offsetWidth; mlFab.classList.add('pop');
+    });
+    // ouverture d'un lien #liste=… : seuls les chants qui existent encore sont gardés
+    function openShared() {
+      var m = /^#liste=(.*)$/.exec(location.hash);
+      if (!m) return false;
+      var seen = {}, ids = m[1].split(',').map(function (x) { try { return decodeURIComponent(x); } catch (err) { return x; } })
+        .filter(function (id) { if (!id || seen[id] || !findMainCard(id)) return false; seen[id] = 1; return true; });
+      mlShared = ids;
+      mlRender();
+      ml.hidden = false; ml.classList.add('open'); ml.scrollTop = 0;
+      syncLock();
+      ml.querySelector('.roll-close').focus({ preventScroll: true });
+      return true;
+    }
     favPaint();
 
     function rootIdx(r) { var i = ROOTS.indexOf(ALIAS[r] || r); return i; }
@@ -2945,6 +3003,7 @@
       });
     });
     function focusHash() {
+      if (openShared()) return;
       var raw = location.hash ? location.hash.slice(1) : '';
       if (!raw) return;
       var id;
