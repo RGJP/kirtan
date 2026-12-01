@@ -2729,11 +2729,11 @@
       return { meta: meta, seq: seq };
     }
 
-    // tempo du .lrc ([tempo:…]), arrondi au BPM entier
+    // tempo du .lrc ([tempo:…]), arrondi au BPM entier, avec sa moitié entre parenthèses (la détection donne souvent le double)
     function accBpm() {
       var p = acc.querySelector('.acc-bpm'), b = accData && parseFloat(accData.meta.tempo);
       p.hidden = !(b > 0);
-      p.innerHTML = b > 0 ? 'Tempo détecté : <b>≈ ' + Math.round(b) + ' BPM</b>' : '';
+      p.innerHTML = b > 0 ? 'Tempo détecté : <b>≈ ' + Math.round(b) + ' BPM</b> (' + Math.round(b / 2) + ')' : '';
     }
     function accKey() {
       var p = acc.querySelector('.acc-key'), k = accData && accData.meta.key, m = k && k.match(/^([A-G][#b]?)\s+(major|minor)$/i);
