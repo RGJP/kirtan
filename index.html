@@ -572,6 +572,9 @@
     min-width: 2.2em; text-align: center; font-size: .9rem; letter-spacing: 0;
     color: var(--ink); font-variant-numeric: tabular-nums;
   }
+  .acc-bpm { margin: .9rem 0 0; font-size: .9rem; color: var(--ink-soft); text-align: center; }
+  .acc-bpm b { font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .acc-bpm:not([hidden]) + .acc-key { margin-top: .2rem; }
   .acc-key { margin: .9rem 0 0; font-size: .9rem; color: var(--ink-soft); text-align: center; }
   .acc-key b { font-weight: 400; color: var(--ink); }
   .acc-memo { margin: .35rem 0 0; font-size: .85rem; color: var(--ink-soft); text-align: center; font-style: italic; }
@@ -2218,6 +2221,7 @@
         <div class="acc-now" aria-live="off"><span class="acc-cur">–</span><span class="acc-next"></span></div>
         <div class="acc-tr"><span>Transposer</span><button type="button" data-tr="-1" aria-label="Descendre d'un demi-ton">−</button><output aria-live="polite">0</output><button type="button" data-tr="1" aria-label="Monter d'un demi-ton">+</button></div>
       </div>
+      <p class="acc-bpm" hidden></p>
       <p class="acc-key"></p>
       <p class="acc-memo" hidden></p>
       <h3>Les accords du chant</h3>
@@ -2725,6 +2729,12 @@
       return { meta: meta, seq: seq };
     }
 
+    // tempo du .lrc ([tempo:…]), arrondi au BPM entier
+    function accBpm() {
+      var p = acc.querySelector('.acc-bpm'), b = accData && parseFloat(accData.meta.tempo);
+      p.hidden = !(b > 0);
+      p.innerHTML = b > 0 ? 'Tempo détecté : <b>≈ ' + Math.round(b) + ' BPM</b>' : '';
+    }
     function accKey() {
       var p = acc.querySelector('.acc-key'), k = accData && accData.meta.key, m = k && k.match(/^([A-G][#b]?)\s+(major|minor)$/i);
       if (!m) { p.textContent = ''; return; }
@@ -2747,7 +2757,7 @@
     function accRender() {
       var seq = accData.seq, tot = {}, all = 0;
       accOut.textContent = accTr > 0 ? '+' + accTr : String(accTr);
-      accKey(); accMemo();
+      accBpm(); accKey(); accMemo();
       seq.forEach(function (s) { if (s.c !== 'N.C.') { tot[s.c] = (tot[s.c] || 0) + s.e - s.t; all += s.e - s.t; } });
       var set = acc.querySelector('.acc-set');
       set.textContent = '';
