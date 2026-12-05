@@ -205,9 +205,8 @@
      width: calc(var(--w) / .712); clip-path: circle(35.6% at 50% 50%);
      margin: calc(var(--w) * -.2022) auto calc(.9rem - var(--w) * .2022); */
   /* Bloc contact : texte + 2 boutons, tous de la même largeur (celle de la ligne de texte) */
-  /* Bloc contact : petite étiquette + 2 pastilles, même largeur que la recherche (400 px) */
-  .contact-block { width: 100%; max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: .75rem; }
-  .contact-block .contact { margin-bottom: .2rem !important; }
+  /* Bloc contact : pastilles seules, même largeur que la recherche (400 px) */
+  .contact-block { width: 100%; max-width: 400px; margin: 2.6rem auto 0; display: flex; flex-direction: column; align-items: stretch; gap: .75rem; }
   .contact-block .fb-btn {
     margin-top: 0; justify-content: center; padding: .85em 1.4em; border-radius: 999px;
     background: #fffdf9; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
@@ -968,7 +967,6 @@
       <p class="closing">Au grand plaisir d’être ensemble !</p>
 
       <div class="contact-block">
-        <p class="contact">Questions, commentaires, booking&nbsp;:</p>
         <a class="fb-btn" href="mailto:raffael.jomphe@gmail.com?subject=Kirtan%20%C4%80nanda%20Sa%E1%B9%85gam"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 7 L12 13 L20.2 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>raffael.jomphe@gmail.com</a>
         <a class="fb-btn" href="https://www.facebook.com/share/1CHtgdt8px/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Page Facebook</a>
         <button class="fb-btn mus-btn" id="mus-open" type="button" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5l10-2v12"/><ellipse cx="6.5" cy="17.5" rx="2.5" ry="2"/><ellipse cx="16.5" cy="15.5" rx="2.5" ry="2"/></g></svg>Section musiciens</button>
