@@ -770,16 +770,17 @@
   .ml-actions .fb-btn.copied { color: var(--accent); }
   .ml-hint { margin: 1.6rem auto 0; max-width: 34ch; font-size: .85rem; line-height: 1.55; color: var(--ink-soft); }
   @media (prefers-reduced-motion: reduce) { .ml-fab { transition: none; } }
-  /* Flèche « remonter en haut » : petit rond fin, chevron minimaliste */
+  /* Flèche « remonter en haut » : rond safran plein, comme les boutons ▶ des lecteurs */
   footer .f-top {
     display: grid; place-items: center; width: 42px; height: 42px; margin: 2rem auto 0; padding: 0;
-    border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-    background: none; color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent;
-    transition: background .25s, color .25s, border-color .25s, transform .25s;
+    border-radius: 50%; border: 0; background: var(--accent); color: #fffaf2;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform .3s ease, filter .3s;
   }
-  footer .f-top svg { width: 20px; height: 20px; transition: transform .25s; }
-  footer .f-top:hover, footer .f-top:focus-visible { background: var(--accent); color: #fffaf2; border-color: var(--accent); }
-  footer .f-top:hover svg, footer .f-top:focus-visible svg { transform: translateY(-2px); }
+  footer .f-top svg { width: 22px; height: 22px; transition: transform .25s; }
+  footer .f-top path { stroke-width: 2; }
+  footer .f-top:hover, footer .f-top:focus-visible { transform: scale(1.06); filter: brightness(1.06); }
+  footer .f-top:hover svg, footer .f-top:focus-visible svg { transform: translateY(-1px); }
   footer .f-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { footer .f-top, footer .f-top svg { transition: none; } }
   footer .f-note {
