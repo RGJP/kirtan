@@ -2176,7 +2176,7 @@
     </div>
     <div class="mus-card" hidden>
       <p class="acc-kicker">Section musiciens</p>
-      <h2>Pratique en groupe</h2>
+      <h2>Liste de pratique</h2>
       <ol class="mus-list">
       <li data-mus="F6BcPj42bUg"><h3>Om Gam Ganapataye Namaha</h3><span class="by">Edo &amp; Jö</span><p class="ch">Bm D A</p><p class="w">Om Gam Ganapataye Namaha<br>Sharanam Ganesha<br>Ganesha Sharanam</p></li>
       <li data-mus="E8554SACUr8"><h3>Om Namah Shivaya</h3><span class="by">Steve Gold</span><p class="ch">D G</p><p class="ch"><span class="pt">2e partie</span> Bm A D Bm A G</p><p class="w">Namo Namo<br>Om Namah Shivaya Om Shanti<br>Om Namah Shivaya Hari Om Namah Shivaya</p></li>
@@ -3105,7 +3105,7 @@
     function ok() { try { return localStorage.getItem('mus-ok') === '1'; } catch (e) { return false; } }
     function show(unlocked) {
       lock.hidden = unlocked; card.hidden = !unlocked;
-      if (unlocked) { ov.removeAttribute('aria-labelledby'); ov.setAttribute('aria-label', 'Pratique en groupe'); }
+      if (unlocked) { ov.removeAttribute('aria-labelledby'); ov.setAttribute('aria-label', 'Liste de pratique'); }
       else { ov.removeAttribute('aria-label'); ov.setAttribute('aria-labelledby', 'mus-title'); }
     }
     function open() {
