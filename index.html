@@ -86,63 +86,24 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ---------- Hero / logo ---------- */
+  /* ---------- Hero : nom du collectif (le premier écran montre aussi la banderole) ---------- */
   .hero {
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    padding: 2rem 16px 3rem;
-    background: radial-gradient(ellipse 60% 50% at 50% 48%, var(--glow), transparent 70%);
-    position: relative;
+    min-height: max(340px, calc(100svh - 300px));
+    display: grid; place-items: center; align-content: center;
+    padding: 3rem 16px 0; text-align: center;
+    background: radial-gradient(ellipse 55% 60% at 50% 58%, var(--glow), transparent 72%);
   }
-  .logo { width: min(1000px, 100%); height: auto; display: block; }
-  .scroll-cue {
-    position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%);
-    width: 1px; height: 46px; background: linear-gradient(var(--line), transparent);
-    opacity: .5;
-  }
-
-  .ins { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
-  .ins * { vector-effect: non-scaling-stroke; }
-  .ins .wood  { fill: var(--wood); }
-  .ins .brass { fill: var(--brass); }
-  .ins .dark  { fill: var(--line); fill-opacity: .55; }
-  .ins .fine  { stroke-width: .7; }
-  .ins .faint { opacity: .45; }
-
-  .word {
+  .hero-mark { display: block; width: 76px; height: auto; margin: 0 auto 1.4rem; color: var(--accent); }
+  .hero-word {
     font-family: "Cormorant Garamond", "EB Garamond", serif; font-weight: 500;
-    font-size: 88px; letter-spacing: 2px; fill: var(--ink);
+    font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1; letter-spacing: 1px; color: var(--ink);
   }
-  .skt { font-family: "Tiro Devanagari Sanskrit", serif; font-size: 50px; fill: var(--accent); }
-  .tag {
-    font-family: "Mulish", sans-serif; font-weight: 400; font-size: 21px; letter-spacing: 4px;
-    fill: var(--ink); opacity: .78; text-transform: uppercase;
-  }
-  @media (max-width: 600px) { .tag { font-size: 30px; letter-spacing: 3px; } }
-
-  /* gentle entrance + breathing */
-  .orbit > g { animation: drift 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .orbit > g:nth-child(1) { animation-delay: 1.8s }
-  .orbit > g:nth-child(2) { animation-delay: 2.6s }
-  .orbit > g:nth-child(3) { animation-delay: 3.4s }
-  .orbit > g:nth-child(4) { animation-delay: 2.2s }
-  .orbit > g:nth-child(5) { animation-delay: 3.0s }
-  .orbit > g:nth-child(6) { animation-delay: 1.9s }
-  .orbit > g:nth-child(7) { animation-delay: 2.8s }
-  .orbit > g:nth-child(8) { animation-delay: 3.6s }
-  .orbit > g:nth-child(9) { animation-delay: 2.4s }
-  .orbit > g:nth-child(10) { animation-delay: 3.2s }
-  .orbit > g:nth-child(11) { animation-delay: 2.1s }
-  .orbit > g:nth-child(12) { animation-delay: 2.9s }
-  @keyframes drift { 0%,100% { translate: 0 0 } 50% { translate: 0 -4px } }
-  @media (prefers-reduced-motion: reduce) {
-    .orbit > g { animation: none; }
-  }
+  .hero-skt { font-family: "Tiro Devanagari Sanskrit", serif; font-size: clamp(1.7rem, 4.5vw, 3rem); line-height: 1.6; color: var(--accent); }
+  .hero-tag { font-weight: 400; font-size: .95rem; letter-spacing: 4px; text-transform: uppercase; color: var(--ink); opacity: .78; }
 
   /* ---------- Banderole des déités ---------- */
   .deities {
-    overflow: hidden; padding: 4.5rem 0 1.4rem;
+    overflow: hidden; padding: 2.4rem 0 1.4rem;
     -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
     mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
   }
@@ -170,12 +131,22 @@
   .deity-view.open img { transform: none; }
   @media (prefers-reduced-motion: reduce) { .deity-view, .deity-view img { transition: none; } }
   .deities + section.content.about { padding-top: 3.6rem; }
+  /* Mobile : au moins 3 déités entières visibles (taille relative à la largeur de l'écran) */
   @media (max-width: 560px) {
-    .deities { padding-top: 3.5rem; }
-    .deities-track, .deities-dup { gap: 1rem; }
-    @keyframes deities-scroll { to { transform: translateX(calc(-50% - .5rem)); } }
-    img.deity { width: 118px; height: 158px; border-radius: 59px 59px 10px 10px; }
-    }
+    .deities { padding-top: 2rem; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+    .deities-track, .deities-dup { gap: .75rem; }
+    @keyframes deities-scroll { to { transform: translateX(calc(-50% - .375rem)); } }
+    img.deity { width: 26vw; height: 34.7vw; padding: 3px; border-radius: 13vw 13vw 9px 9px; }
+  }
+
+  /* ---------- Photo de groupe (dans la présentation) ---------- */
+  .inline-photo { margin: 2.6rem 0 2.8rem; text-align: center; }
+  .inline-photo img {
+    display: block; width: 100%; height: auto; border-radius: 14px;
+    box-shadow: 0 22px 40px -28px color-mix(in srgb, var(--accent) 85%, transparent);
+  }
+  /* Légende sur une seule ligne : la taille suit la largeur de l'écran */
+  .inline-photo figcaption { margin-top: .7rem; font-weight: 400; font-size: min(.85rem, 2.85vw); line-height: 1.5; white-space: nowrap; color: var(--ink-soft); }
   @media (prefers-reduced-motion: reduce) {
     .deities { overflow-x: auto; -webkit-mask: none; mask: none; padding-inline: 16px; }
     .deities-track { animation: none; }
@@ -191,25 +162,25 @@
     margin: 0 auto 2.6rem; color: var(--accent);
   }
   .ornament span { width: 46px; height: 1px; background: var(--accent); opacity: .5; }
-  footer .ornament { margin: 0 auto 1.6rem; }
   .about p { margin: 0 0 1.5rem; font-weight: 400; font-size: 1.05rem; line-height: 1.75; text-align: justify; hyphens: none; -webkit-hyphens: none; }
   .about p.closing, .about p.contact { text-align: center; text-wrap: balance; }
-  .about p.closing { font-size: 1.25rem; }
+  /* « Au grand plaisir d'être ensemble ! » : signature, dans la police des titres */
+  .about p.closing {
+    font-family: "EB Garamond", serif; font-weight: 400;
+    font-size: clamp(1.6rem, 4.4vw, 1.9rem); line-height: 1.25; color: var(--ink);
+    margin: 2.8rem 0 2.2rem;
+  }
   .about p, .lede { text-wrap: pretty; }
   .lede .u { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
   h2, .chant-title { text-wrap: balance; }
-  .about .contact { font-size: inherit; color: var(--ink); }
-  section.content.about { padding-bottom: 2.5rem; }
+  .about .contact { font-size: .74rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); line-height: 1.5; }
   .about p.contact { margin-bottom: 0; }
-  /* ---------- Prochain kirtan (encadré) ---------- */
-  .events {
-    max-width: 520px; margin: 4rem auto 0; text-align: center;
-    background: var(--bg-soft); border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
-    border-radius: 18px; padding: 2.75rem 2rem 2.6rem;
-    box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 14px 34px -22px color-mix(in srgb, var(--accent) 50%, transparent);
-  }
+  /* ---------- Prochain kirtan ---------- */
+  /* Prochain kirtan : sans encadré, posé directement sur la page */
+  .events { max-width: 520px; margin: 4rem auto 0; text-align: center; }
   .events h2 { margin: 0 0 1rem; }
   .events .ornament { margin: 0 auto 1.9rem; }
+  .diya-line { width: 44px; height: auto; display: block; color: var(--accent); }
   .lotus-line { width: 44px; height: auto; display: block; color: var(--accent); }
   .event-empty { text-align: center; }
   .event-list { list-style: none; margin: 0; padding: 0; }
@@ -229,8 +200,21 @@
      width: calc(var(--w) / .712); clip-path: circle(35.6% at 50% 50%);
      margin: calc(var(--w) * -.2022) auto calc(.9rem - var(--w) * .2022); */
   /* Bloc contact : texte + 2 boutons, tous de la même largeur (celle de la ligne de texte) */
-  .contact-block { width: max-content; max-width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: .7rem; }
-  .contact-block .fb-btn { margin-top: 0; justify-content: center; }
+  /* Bloc contact : petite étiquette + 2 pastilles, même largeur que la recherche (400 px) */
+  .contact-block { width: 100%; max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: .75rem; }
+  .contact-block .contact { margin-bottom: .2rem !important; }
+  .contact-block .fb-btn {
+    margin-top: 0; justify-content: center; padding: .85em 1.4em; border-radius: 999px;
+    background: #fffdf9; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    font-weight: 400; font-size: .98rem; letter-spacing: .02em;
+    box-shadow: 0 10px 24px -20px var(--shadow);
+    transition: border-color .25s, box-shadow .25s, transform .25s;
+  }
+  .contact-block .fb-btn:hover, .contact-block .fb-btn:focus-visible {
+    background: #fffdf9; border-color: var(--accent); transform: translateY(-1px);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent), 0 12px 26px -18px var(--shadow);
+  }
+  .contact-block .fb-btn .ico { width: 1.25em; height: 1.25em; }
   /* Boutons : texte coloré sur fond clair, bordure couleur d'accent */
   .fb-btn {
     display: inline-flex; align-items: center; gap: .55em; margin-top: .8rem;
@@ -244,7 +228,7 @@
     background: color-mix(in srgb, var(--accent) 12%, var(--bg));
   }
   @media (max-width: 600px) {
-    .events { margin-top: 3rem; padding: 2.25rem 1.25rem 2.1rem; border-radius: 16px; }
+    .events { margin-top: 3rem; }
   }
   a.soft {
     color: var(--ink); text-decoration: none;
@@ -252,11 +236,16 @@
     transition: color .3s, border-color .3s;
   }
   a.soft:hover { color: var(--accent); }
-  .about .contact a.soft { border-bottom: 0; padding-bottom: 0; }
+  .about .contact a.soft, .inline-photo figcaption a.soft { border-bottom: 0; padding-bottom: 0; }
   .icon-link { white-space: nowrap; }
   .icon-link .ico { width: 1.05em; height: 1.05em; vertical-align: -0.17em; margin-right: .4em; color: var(--accent); }
 
-  .chants { background: var(--bg-soft); }
+  /* Espace carte « Prochain Kirtan » → titre « Répertoire » = espace boutons contact → carte
+     (4rem ordi, 3rem mobile), partagé entre la fin de la présentation et le début du répertoire */
+  section.content.about { padding-bottom: 2rem; }
+  section.content.chants { padding-top: 0; }
+  .chants .rep-rule { margin-bottom: 2rem; }
+  @media (max-width: 600px) { section.content.about { padding-bottom: 1.5rem; } .chants .rep-rule { margin-bottom: 1.5rem; } }
   h2 {
     font-family: "EB Garamond", serif; font-weight: 400;
     font-size: clamp(2.1rem, 5vw, 2.8rem); letter-spacing: 1px;
@@ -265,7 +254,10 @@
   /* « Répertoire » : EB Garamond, accents natifs bien dessinés */
   /* ॐ de Répertoire, entouré de rayons de soleil */
   .rep-om { display: grid; place-items: center; width: 120px; height: 120px; margin: -2.5rem auto .6rem; color: var(--accent); }
+  .rep-om[hidden] { display: none; }
   .rep-om > * { grid-area: 1 / 1; }
+  /* Titre « Répertoire » : déclencheur du tirage secret (7 touchers rapprochés) */
+  #rep-title { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: default; }
   .rep-om { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: default; }
   .rep-om svg { width: 100%; height: 100%; }
   .rep-om span { font-family: "Gotu", "Nirmala UI", serif; font-size: 3rem; line-height: 1; }
@@ -279,10 +271,6 @@
     text-align: justify; hyphens: none; -webkit-hyphens: none; max-width: 660px; margin: 0 auto 1.1rem;
   }
   .lede-last { margin-bottom: 2.2rem; }
-  .rep-count {
-    font-family: "Mulish", sans-serif; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--ink-soft); opacity: .55; text-align: center; margin: -.5rem 0 1.4rem;
-  }
   .players {
     display: grid; gap: 2.6rem 2.4rem;
     grid-template-columns: repeat(2, 1fr);
@@ -327,7 +315,7 @@
   .player {
     display: flex; align-items: center; gap: .75rem;
     padding: .45rem 1.1rem .45rem .45rem; border-radius: 999px;
-    background: var(--bg); border: 1px solid var(--accent-border);
+    background: #fffdf9; border: 1px solid var(--accent-border);
     font: 400 .74rem/1 "Mulish", sans-serif; color: var(--ink-soft);
     font-variant-numeric: tabular-nums; transition: border-color .4s, box-shadow .4s;
   }
@@ -382,33 +370,43 @@
   .yt:hover, .yt:focus-visible { background: var(--accent); }
   .yt:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
+  /* Pied de page : une ligne large qui sépare le répertoire de la note */
   footer {
-    text-align: center; padding: 2rem 16px 4rem;
-    display: flex; flex-direction: column; align-items: center; gap: .3rem;
+    text-align: center; padding: 0 16px 3.5rem;
+    display: flex; flex-direction: column; align-items: center;
   }
-  /* Bloc « Kirtan à Québec » + boutons : même largeur que le texte */
-  footer .f-block { display: flex; flex-direction: column; align-items: stretch; width: max-content; gap: .3rem; }
-  footer .f-social { display: flex; flex-direction: column; gap: .6rem; margin-top: 1.1rem; }
-  /* Boutons du pied de page : même style que le bouton Facebook du haut (.fb-btn) */
-  footer .f-social .fb-btn { margin-top: 0; justify-content: center; }
+  /* Ligne large de séparation (au-dessus de « Répertoire » et dans le pied de page) */
+  .f-rule {
+    width: 100%; max-width: 940px; height: 1px; margin: 0 auto; border: 0;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent) 15%, color-mix(in srgb, var(--accent) 45%, transparent) 85%, transparent);
+  }
 
   /* ---------- Recherche d'un chant ---------- */
-  .find { position: relative; max-width: 420px; margin: 0 auto 1.6rem; }
+  .find { position: relative; max-width: 400px; margin: 0 auto 1.8rem; }
   .find-box {
-    display: flex; align-items: center; gap: .6rem;
-    padding: .55rem 1.1rem; border-radius: 999px;
-    background: var(--bg); border: 1px solid var(--accent-border);
+    display: flex; align-items: center; gap: .75rem;
+    padding: .4rem 1.1rem .4rem .4rem; border-radius: 999px; cursor: text;
+    background: #fffdf9; border: 1.5px solid color-mix(in srgb, var(--accent) 65%, transparent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 9%, transparent), 0 14px 30px -20px var(--shadow);
     transition: border-color .3s, box-shadow .3s;
   }
-  .find-box:focus-within { border-color: var(--accent); box-shadow: 0 8px 24px -16px var(--shadow); }
-  .find-box svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+  .find-box:hover { border-color: var(--accent); }
+  .find-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent), 0 16px 34px -18px var(--shadow);
+  }
+  /* Loupe dans une pastille safran, comme le bouton « Écouter du kirtan en continu » */
+  .find-box svg {
+    width: 40px; height: 40px; flex: none; padding: 11px; box-sizing: border-box;
+    border-radius: 50%; background: var(--accent); color: #fff;
+  }
   .find input {
     flex: 1; min-width: 0; border: 0; outline: 0; background: none;
-    font: 400 1rem/1.4 "Mulish", sans-serif; color: var(--ink);
+    font: 400 1.08rem/1.4 "Mulish", sans-serif; color: var(--ink);
   }
-  .find input::placeholder { color: var(--ink-soft); opacity: .8; }
+  .find input::placeholder { color: var(--ink); opacity: .62; }
   /* « Rechercher un chant » centré dans toute la barre (le décalage compense la loupe à gauche) */
-  .find input:placeholder-shown { text-align: center; padding-right: calc(16px + .6rem); }
+  .find input:placeholder-shown { text-align: center; padding-right: calc(40px + .75rem - .7rem); }
   .find input::-webkit-search-cancel-button { display: none; }
   .find-list {
     position: absolute; left: 0; right: 0; top: calc(100% + .45rem); z-index: 20;
@@ -469,28 +467,28 @@
     .roll-panel { padding: 2.4rem 1.1rem 2rem; border-radius: 16px; }
   }
   /* ---------- Jukebox : chants au hasard, l'un après l'autre, sans fin ---------- */
-  /* Bouton : rond lecture (même taille que les lecteurs) + titre et sous-titre */
+  /* Bouton : pastille safran pleine (distincte des lecteurs ronds) */
   .jb-btn {
-    display: flex; align-items: center; gap: 14px; width: fit-content; margin: 0 auto 3rem;
-    padding: .4rem .8rem; border: 0; background: none; cursor: pointer; text-align: left;
+    display: flex; flex-direction: column; align-items: stretch; gap: .55rem; width: 100%; max-width: 400px; margin: 0 auto 3.4rem;
+    padding: 0; border: 0; background: none; cursor: pointer; text-align: center;
     -webkit-tap-highlight-color: transparent;
   }
-  .jb-play {
-    flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 15%, transparent);
-    transition: transform .3s ease, filter .3s;
+  .jb-pill {
+    display: flex; align-items: center; justify-content: center; gap: .7rem;
+    padding: .75rem 1.25rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 16%, #fffaf2);
+    border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    color: var(--ink);
+    box-shadow: 0 12px 26px -20px var(--shadow);
+    transition: transform .3s ease, filter .3s, box-shadow .3s;
   }
-  .jb-play::before {
-    content: ""; width: 15px; height: 15px; margin-left: 3px; background: var(--bg);
-    -webkit-mask: var(--i-play) center / contain no-repeat; mask: var(--i-play) center / contain no-repeat;
-  }
-  .jb-txt { display: flex; flex-direction: column; gap: 3px; }
-  .jb-t1 { font: 400 1.25rem/1.1 "EB Garamond", serif; color: var(--ink); transition: color .3s; }
-  .jb-t2 { font: 400 .78rem/1.2 "Mulish", sans-serif; color: var(--ink-soft); }
-  .jb-btn:hover .jb-play, .jb-btn:focus-visible .jb-play { transform: scale(1.06); filter: brightness(1.06); }
-  .jb-btn:hover .jb-t1, .jb-btn:focus-visible .jb-t1 { color: var(--accent); }
-  .jb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
-  @media (max-width: 600px) { .jb-btn { margin-bottom: 2.2rem; } }
+  .jb-pill svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+  .jb-t1 { font: 600 .82rem/1.2 "Mulish", sans-serif; letter-spacing: 2.2px; text-transform: uppercase; }
+  .jb-btn:hover .jb-pill, .jb-btn:focus-visible .jb-pill { transform: translateY(-1px); filter: brightness(1.05); border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 12%, transparent), 0 14px 28px -18px var(--shadow); }
+  .jb-btn:focus-visible { outline: none; }
+  .jb-btn:focus-visible .jb-pill { outline: 2px solid var(--accent); outline-offset: 5px; }
+  @media (max-width: 600px) { .jb-btn { margin-bottom: 2.6rem; } .jb-t1 { letter-spacing: 1.6px; font-size: .78rem; } .jb-pill { padding: .7rem 1rem; } }
+  @media (prefers-reduced-motion: reduce) { .jb-pill { transition: none; } }
   .jb-art .jb-note { fill: var(--bg); }
   .jb-ring { transform-box: view-box; transform-origin: 30px 30px; transition: transform .6s ease; }
   .jb-stage { position: relative; width: 92px; margin: .4rem auto 1.6rem; color: var(--accent); }
@@ -764,220 +762,42 @@
   .ml-actions .fb-btn.copied { color: var(--accent); }
   .ml-hint { margin: 1.6rem auto 0; max-width: 34ch; font-size: .85rem; line-height: 1.55; color: var(--ink-soft); }
   @media (prefers-reduced-motion: reduce) { .ml-fab { transition: none; } }
-  footer .f-name { font-family: "Cormorant Garamond", "EB Garamond", serif; font-weight: 500; font-size: 1.5rem; letter-spacing: 1px; color: var(--ink); line-height: 1.2; }
-  footer .f-skt { font-family: "Tiro Devanagari Sanskrit", serif; font-size: 1.25rem; color: var(--accent); line-height: 1.4; }
-  footer .f-note { max-width: 32rem; margin-top: 2rem; font-size: .68rem; line-height: 1.5; color: var(--ink); opacity: .5; }
-  footer .f-tag { font-size: .8rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--tag-ink); }
+  /* Flèche « remonter en haut » : petit rond fin, chevron minimaliste */
+  footer .f-top {
+    display: grid; place-items: center; width: 42px; height: 42px; margin: 2rem auto 0; padding: 0;
+    border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    background: none; color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background .25s, color .25s, border-color .25s, transform .25s;
+  }
+  footer .f-top svg { width: 20px; height: 20px; transition: transform .25s; }
+  footer .f-top:hover, footer .f-top:focus-visible { background: var(--accent); color: #fffaf2; border-color: var(--accent); }
+  footer .f-top:hover svg, footer .f-top:focus-visible svg { transform: translateY(-2px); }
+  footer .f-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { footer .f-top, footer .f-top svg { transition: none; } }
+  footer .f-note {
+    max-width: 34rem; margin: 1.6rem 0 0;
+    font-size: .72rem; line-height: 1.6; color: var(--ink); opacity: .55; text-wrap: pretty;
+  }
 
   @media (max-width: 600px) {
     section.content { padding: 4.5rem 16px; }
     body { font-size: 1rem; }
-    .hero { min-height: auto; padding-top: 2rem; padding-bottom: 1rem; }
-    .scroll-cue { display: none; }
+    .hero { min-height: auto; padding-top: 4rem; }
     .about { padding-top: 2.5rem !important; }
   }
 </style>
 </head>
 <body>
 
-<!-- ================= LOGO ================= -->
+<!-- ================= NOM DU COLLECTIF ================= -->
 <header class="hero">
   <h1 class="sr-only">Ānanda Saṅgam — Kirtan à Québec</h1>
-  <svg class="logo" viewBox="0 40 1000 740" role="img" aria-labelledby="logoTitle">
-    <title id="logoTitle">Ānanda Saṅgam — आनन्द सङ्गम — entouré d'instruments de musique</title>
-
-    <!-- faint ring -->
-    <ellipse cx="500" cy="400" rx="400" ry="290" fill="none" stroke="var(--line)" stroke-width=".8" stroke-dasharray="1 9" stroke-linecap="round" opacity=".45"/>
-
-    <g class="orbit">
-
-      <!-- 1. Native American flute (top) -->
-      <g><g class="ins" transform="translate(500 112) scale(.8) rotate(-2) scale(.58)">
-        <path class="wood" d="M -170 -6 L 152 -6 C 160 -6 162 6 152 6 L -170 6 Z"/>
-        <path class="wood" d="M -170 -4.5 L -184 -3.5 C -190 -3 -190 3 -184 3.5 L -170 4.5 Z"/>
-        <rect class="wood" x="-118" y="-11" width="34" height="5" rx="1.5"/>
-        <path class="wood" d="M -114 -11 C -116 -20 -106 -25 -97 -22 C -93 -27 -86 -27 -83 -23 L -76 -22 L -83 -19 C -85 -14 -90 -11 -94 -11 Z"/>
-        <circle cx="-87" cy="-23" r="1.1" class="dark"/>
-        <path class="fine" d="M -110 -11 L -110 6 M -106 -11 L -106 6"/>
-        <rect x="-70" y="-2.5" width="9" height="5" rx="1.5" class="dark"/>
-        <circle cx="6" cy="0" r="2.6" class="dark"/>
-        <circle cx="26" cy="0" r="2.6" class="dark"/>
-        <circle cx="46" cy="0" r="2.6" class="dark"/>
-        <circle cx="82" cy="0" r="2.6" class="dark"/>
-        <circle cx="102" cy="0" r="2.6" class="dark"/>
-        <circle cx="122" cy="0" r="2.6" class="dark"/>
-        <line x1="-150" y1="-6" x2="-150" y2="6" class="fine"/>
-        <line x1="-145" y1="-6" x2="-145" y2="6" class="fine"/>
-        <line x1="136" y1="-6" x2="136" y2="6" class="fine"/>
-        <line x1="141" y1="-6" x2="141" y2="6" class="fine"/>
-        <rect x="56" y="-6" width="8" height="12" class="brass"/>
-        <path class="fine" d="M -108 6 C -110 16 -104 22 -104 30"/>
-        <circle cx="-104" cy="22" r="2.6" class="brass"/><circle cx="-104" cy="29" r="2.2" class="dark"/>
-        <path class="brass" d="M -104 33 C -116 48 -114 74 -100 96 C -92 74 -92 50 -104 33 Z"/>
-        <path class="fine" d="M -104 34 C -103 56 -102 76 -100 98"/>
-        <path class="fine faint" d="M -103 50 L -110 46 M -103 60 L -111 57 M -102 70 L -110 68 M -103 50 L -97 45 M -102 60 L -96 56 M -102 70 L -95 67"/>
-      </g></g>
-
-      <!-- 2. Nylon (classical) guitar -->
-      <g><g class="ins" transform="translate(716 158) scale(.8) rotate(12) scale(.5) translate(0 65)">
-        <path class="wood" d="M -9 -180 L -11 -216 Q 0 -222 11 -216 L 9 -180 Z"/>
-        <rect x="-5.5" y="-210" width="3" height="24" rx="1.5" class="fine"/><rect x="2.5" y="-210" width="3" height="24" rx="1.5" class="fine"/>
-        <line x1="-10.5" y1="-204" x2="-17" y2="-204"/><circle cx="-18" cy="-204" r="1.8" class="dark"/>
-        <line x1="10.5" y1="-204" x2="17" y2="-204"/><circle cx="18" cy="-204" r="1.8" class="dark"/>
-        <line x1="-10.5" y1="-196" x2="-17" y2="-196"/><circle cx="-18" cy="-196" r="1.8" class="dark"/>
-        <line x1="10.5" y1="-196" x2="17" y2="-196"/><circle cx="18" cy="-196" r="1.8" class="dark"/>
-        <line x1="-10.5" y1="-188" x2="-17" y2="-188"/><circle cx="-18" cy="-188" r="1.8" class="dark"/>
-        <line x1="10.5" y1="-188" x2="17" y2="-188"/><circle cx="18" cy="-188" r="1.8" class="dark"/>
-        <rect class="wood" x="-6" y="-180" width="12" height="116"/>
-        <path class="wood" d="M 0 -70 C 18 -70 32 -62 32 -46 C 32 -32 23 -25 23 -12 C 23 0 45 10 45 38 C 45 66 24 82 0 82 C -24 82 -45 66 -45 38 C -45 10 -23 0 -23 -12 C -23 -25 -32 -32 -32 -46 C -32 -62 -18 -70 0 -70 Z"/>
-        <path class="fine faint" d="M 0 -66 C 15 -66 28 -59 28 -46 C 28 -33 19 -26 19 -12 C 19 2 41 12 41 38 C 41 62 22 78 0 78 C -22 78 -41 62 -41 38 C -41 12 -19 2 -19 -12 C -19 -26 -28 -33 -28 -46 C -28 -59 -15 -66 0 -66 Z"/>
-        <rect class="dark" x="-6" y="-180" width="12" height="104" style="fill-opacity:.3"/>
-        <g class="fine"><line x1="-6" y1="-168" x2="6" y2="-168"/><line x1="-6" y1="-156" x2="6" y2="-156"/><line x1="-6" y1="-145" x2="6" y2="-145"/><line x1="-6" y1="-134" x2="6" y2="-134"/><line x1="-6" y1="-124" x2="6" y2="-124"/><line x1="-6" y1="-114" x2="6" y2="-114"/><line x1="-6" y1="-105" x2="6" y2="-105"/><line x1="-6" y1="-96" x2="6" y2="-96"/><line x1="-6" y1="-88" x2="6" y2="-88"/></g>
-        <circle cx="0" cy="-20" r="17" class="fine"/><circle cx="0" cy="-20" r="14" class="fine" stroke-dasharray="2 2"/>
-        <circle cx="0" cy="-20" r="11" class="dark"/>
-        <path class="wood" d="M -17 44 L 17 44 L 15 52 L -15 52 Z"/><line x1="-12" y1="46" x2="12" y2="46" class="fine"/>
-        <g class="fine faint"><line x1="-5" y1="46" x2="-4" y2="-180"/><line x1="-3" y1="46" x2="-2.4" y2="-180"/><line x1="-1" y1="46" x2="-0.8" y2="-180"/><line x1="1" y1="46" x2="0.8" y2="-180"/><line x1="3" y1="46" x2="2.4" y2="-180"/><line x1="5" y1="46" x2="4" y2="-180"/></g>
-      </g></g>
-
-      <!-- 3. Sitar -->
-      <g><g class="ins" transform="translate(864 282) scale(.8) rotate(20) scale(.45) translate(0 135)">
-        <circle class="wood" cx="0" cy="-266" r="24"/>
-        <path class="fine faint" d="M -20 -258 Q 0 -250 20 -258"/>
-        <rect class="wood" x="-10" y="-324" width="20" height="292" rx="3"/>
-        <path class="wood" d="M -7 -324 C -7 -334 7 -334 7 -324 Z"/>
-        <path class="wood" d="M -15 -34 C -42 -32 -60 -8 -58 18 C -56 44 -32 60 0 60 C 32 60 56 44 58 18 C 60 -8 42 -32 15 -34 Z"/>
-        <path class="wood" d="M -15 -34 C -14 -44 14 -44 15 -34 C 8 -30 -8 -30 -15 -34 Z"/>
-        <ellipse cx="0" cy="20" rx="40" ry="27" class="fine"/>
-        <ellipse cx="0" cy="20" rx="34" ry="22" class="fine faint" stroke-dasharray="3 3"/>
-        <rect x="-12" y="22" width="24" height="5" rx="1.5" class="brass"/>
-        <g class="fine"><path d="M -10 -300 Q 0 -306 10 -300"/><path d="M -10 -287 Q 0 -293 10 -287"/><path d="M -10 -274 Q 0 -280 10 -274"/><path d="M -10 -261 Q 0 -267 10 -261"/><path d="M -10 -248 Q 0 -254 10 -248"/><path d="M -10 -235 Q 0 -241 10 -235"/><path d="M -10 -222 Q 0 -228 10 -222"/><path d="M -10 -209 Q 0 -215 10 -209"/><path d="M -10 -196 Q 0 -202 10 -196"/><path d="M -10 -183 Q 0 -189 10 -183"/><path d="M -10 -170 Q 0 -176 10 -170"/><path d="M -10 -157 Q 0 -163 10 -157"/><path d="M -10 -144 Q 0 -150 10 -144"/><path d="M -10 -131 Q 0 -137 10 -131"/><path d="M -10 -118 Q 0 -124 10 -118"/><path d="M -10 -105 Q 0 -111 10 -105"/><path d="M -10 -92 Q 0 -98 10 -92"/><path d="M -10 -79 Q 0 -85 10 -79"/><path d="M -10 -66 Q 0 -72 10 -66"/></g>
-        <line x1="-10" y1="-314" x2="-22" y2="-316"/><ellipse cx="-25" cy="-316" rx="3.5" ry="2.2" class="dark"/>
-        <line x1="-10" y1="-298" x2="-22" y2="-300"/><ellipse cx="-25" cy="-300" rx="3.5" ry="2.2" class="dark"/>
-        <line x1="-10" y1="-282" x2="-22" y2="-284"/><ellipse cx="-25" cy="-284" rx="3.5" ry="2.2" class="dark"/>
-        <line x1="10" y1="-308" x2="22" y2="-310"/><ellipse cx="25" cy="-310" rx="3.5" ry="2.2" class="dark"/>
-        <line x1="10" y1="-292" x2="22" y2="-294"/><ellipse cx="25" cy="-294" rx="3.5" ry="2.2" class="dark"/>
-        <g class="dark"><circle cx="13.5" cy="-246" r="1.5"/><circle cx="13.5" cy="-230" r="1.5"/><circle cx="13.5" cy="-214" r="1.5"/><circle cx="13.5" cy="-198" r="1.5"/><circle cx="13.5" cy="-182" r="1.5"/><circle cx="13.5" cy="-166" r="1.5"/><circle cx="13.5" cy="-150" r="1.5"/><circle cx="13.5" cy="-134" r="1.5"/><circle cx="13.5" cy="-118" r="1.5"/><circle cx="13.5" cy="-102" r="1.5"/></g>
-        <g class="fine faint"><line x1="-4" y1="24" x2="-4" y2="-320"/><line x1="0" y1="24" x2="0" y2="-320"/><line x1="4" y1="24" x2="4" y2="-320"/></g>
-      </g></g>
-
-      <!-- 4. Djembe -->
-      <g><g class="ins" transform="translate(896 443) scale(.8) rotate(-6) scale(.78)">
-        <path class="wood" d="M -42 -70 C -42 -38 -30 -16 -15 -2 C -11 2 -11 10 -12 18 C -15 40 -27 58 -32 76 L 32 76 C 27 58 15 40 12 18 C 11 10 11 2 15 -2 C 30 -16 42 -38 42 -70 Z"/>
-        <ellipse cx="0" cy="-70" rx="42" ry="9" class="brass"/>
-        <ellipse cx="0" cy="-70" rx="36" ry="6.5" class="fine faint"/>
-        <path d="M -41.5 -60 Q 0 -51 41.5 -60"/>
-        <path d="M -35 -27 Q 0 -20 35 -27"/>
-        <path class="fine" d="M -40 -58.5 L -25.5 -23.7 L -20 -54 L -8.5 -21.1 L 0 -52.1 L 8.5 -21.1 L 20 -54 L 25.5 -23.7 L 40 -58.5"/>
-        <path class="fine faint" d="M -34 -25.5 L -30 -56.1 L -17 -22.1 L -10 -52.6 L 0 -20.7 L 10 -52.6 L 17 -22.1 L 30 -56.1 L 34 -25.5"/>
-        <path class="fine" d="M -13 6 Q 0 10 13 6"/><path class="fine" d="M -29 66 Q 0 71 29 66"/>
-      </g></g>
-
-      <!-- 5. Tibetan singing bowls -->
-      <g><g class="ins" transform="translate(802 592) scale(.8) scale(.72) translate(-22 -12)">
-        <path class="faint" d="M -16 -18 Q 0 -26 16 -18"/><path class="faint" d="M -28 -30 Q 0 -42 28 -30"/>
-        <ellipse cx="0" cy="45" rx="32" ry="6.5" class="wood"/><path class="fine faint" d="M -26 44 Q 0 49 26 44"/>
-        <path class="brass" d="M -46 0 C -45 30 -24 44 0 44 C 24 44 45 30 46 0 Z"/><ellipse cx="0" cy="0" rx="46" ry="8" class="brass"/><ellipse cx="0" cy="0" rx="40" ry="5.5" class="fine"/><path d="M -43 12 Q 0 21 43 12" class="fine faint"/><path d="M -38 22 Q 0 31 38 22" class="fine faint"/>
-        <g transform="translate(78 22) scale(.58)"><path class="brass" d="M -46 0 C -45 30 -24 44 0 44 C 24 44 45 30 46 0 Z"/><ellipse cx="0" cy="0" rx="46" ry="8" class="brass"/><ellipse cx="0" cy="0" rx="40" ry="5.5" class="fine"/><path d="M -43 12 Q 0 21 43 12" class="fine faint"/><path d="M -38 22 Q 0 31 38 22" class="fine faint"/></g>
-        <g transform="translate(-70 24) rotate(-28)"><rect class="wood" x="-4" y="-44" width="8" height="66" rx="4"/><rect x="-5.5" y="-44" width="11" height="18" rx="5.5" class="dark"/></g>
-      </g></g>
-
-      <!-- 6. Mridangam -->
-      <g><g class="ins" transform="translate(198 592) scale(.8) rotate(-5) scale(.72)">
-        <path class="wood" d="M -80 -36 C -40 -52 40 -54 85 -40 L 85 40 C 40 54 -40 52 -80 36 Z"/>
-        <path class="fine" d="M -78 -30 Q 2 -37.5 83 -25.5 Q 2 -27.3 -78 -15 Q 2 -15.9 83 -8.5 Q 2 -5.7 -78 0 Q 2 5.7 83 8.5 Q 2 15.9 -78 15 Q 2 27.3 83 25.5 Q 2 37.5 -78 30"/>
-        <path d="M -2 -51 C 1 -16 1 16 -2 51" class="fine faint"/>
-        <ellipse cx="-80" cy="0" rx="12" ry="36" class="wood"/>
-        <ellipse cx="-80" cy="0" rx="8" ry="27" class="fine"/>
-        <ellipse cx="85" cy="0" rx="14" ry="40" class="wood"/>
-        <ellipse cx="85" cy="0" rx="10" ry="30" class="fine faint"/>
-        <ellipse cx="85" cy="0" rx="6" ry="15" class="dark"/>
-      </g></g>
-
-      <!-- 7. Kartals (hand cymbals) -->
-      <g><g class="ins" transform="translate(104 443) scale(.8) rotate(8) scale(1)">
-        <path d="M -24 -10 C -18 -46 20 -46 26 -2"/>
-        <circle cx="1" cy="-35" r="3" class="dark"/>
-        <path d="M 1 -32 L -3 -20 M 1 -32 L 1 -19 M 1 -32 L 5 -20" class="fine"/>
-        <g transform="translate(-26 -4) rotate(-16)"><path class="brass" d="M -24 0 C -24 6 24 6 24 0 L 24 2 C 24 9 -24 9 -24 2 Z"/><ellipse cx="0" cy="0" rx="24" ry="6.5" class="brass"/><path class="brass" d="M -8 -1 C -8 -11 8 -11 8 -1"/><ellipse cx="0" cy="0" rx="16" ry="4" class="fine faint"/><circle cx="0" cy="-8" r="1.3" class="dark"/></g>
-        <g transform="translate(28 6) rotate(18)"><path class="brass" d="M -24 0 C -24 6 24 6 24 0 L 24 2 C 24 9 -24 9 -24 2 Z"/><ellipse cx="0" cy="0" rx="24" ry="6.5" class="brass"/><path class="brass" d="M -8 -1 C -8 -11 8 -11 8 -1"/><ellipse cx="0" cy="0" rx="16" ry="4" class="fine faint"/><circle cx="0" cy="-8" r="1.3" class="dark"/></g>
-      </g></g>
-
-      <!-- 8. Bass -->
-      <g><g class="ins" transform="translate(136 282) scale(.8) rotate(-20) scale(.42) translate(0 108)">
-        <path class="wood" d="M -6 -252 L -9 -300 C -9 -310 1 -314 5 -306 L 11 -286 C 13 -278 9 -266 6 -252 Z"/>
-        <line x1="-8" y1="-298" x2="-14" y2="-298"/><circle cx="-16" cy="-298" r="3.2" class="dark"/>
-        <line x1="-8" y1="-285" x2="-14" y2="-285"/><circle cx="-16" cy="-285" r="3.2" class="dark"/>
-        <line x1="-8" y1="-272" x2="-14" y2="-272"/><circle cx="-16" cy="-272" r="3.2" class="dark"/>
-        <line x1="-8" y1="-259" x2="-14" y2="-259"/><circle cx="-16" cy="-259" r="3.2" class="dark"/>
-        <rect class="wood" x="-6" y="-254" width="12" height="216"/>
-        <path class="wood" d="M -12 -44 C -18 -60 -28 -82 -40 -78 C -52 -74 -46 -50 -44 -34 C -42 -16 -58 -2 -58 32 C -58 70 -32 92 0 92 C 32 92 58 72 58 40 C 58 12 42 0 42 -18 C 42 -32 52 -46 46 -56 C 40 -64 28 -56 14 -44 Z"/>
-        <path class="fine faint" d="M -10 -44 C -16 -56 -26 -70 -34 -66 C -42 -62 -38 -46 -36 -34 C -34 -18 -46 -2 -46 18 L 24 18 C 32 0 30 -20 32 -32 C 34 -44 28 -50 14 -42"/>
-        <rect x="-16" y="-4" width="18" height="9" rx="3.5" class="dark"/><rect x="-2" y="8" width="18" height="9" rx="3.5" class="dark"/>
-        <rect x="-15" y="54" width="30" height="10" rx="2" class="brass"/>
-        <circle cx="34" cy="56" r="4" class="dark"/><circle cx="42" cy="70" r="4" class="dark"/>
-        <g class="fine"><line x1="-6" y1="-238" x2="6" y2="-238"/><line x1="-6" y1="-221" x2="6" y2="-221"/><line x1="-6" y1="-205" x2="6" y2="-205"/><line x1="-6" y1="-190" x2="6" y2="-190"/><line x1="-6" y1="-176" x2="6" y2="-176"/><line x1="-6" y1="-163" x2="6" y2="-163"/><line x1="-6" y1="-151" x2="6" y2="-151"/><line x1="-6" y1="-140" x2="6" y2="-140"/><line x1="-6" y1="-129" x2="6" y2="-129"/><line x1="-6" y1="-119" x2="6" y2="-119"/><line x1="-6" y1="-110" x2="6" y2="-110"/><line x1="-6" y1="-101" x2="6" y2="-101"/><line x1="-6" y1="-93" x2="6" y2="-93"/><line x1="-6" y1="-85" x2="6" y2="-85"/><line x1="-6" y1="-78" x2="6" y2="-78"/><line x1="-6" y1="-71" x2="6" y2="-71"/><line x1="-6" y1="-64" x2="6" y2="-64"/><line x1="-6" y1="-58" x2="6" y2="-58"/></g>
-        <g class="dark"><circle cx="0" cy="-197" r="1.5"/><circle cx="0" cy="-170" r="1.5"/><circle cx="0" cy="-145" r="1.5"/><circle cx="0" cy="-124" r="1.5"/></g>
-        <g class="fine faint"><line x1="-3.3" y1="58" x2="-3.3" y2="-254"/><line x1="-1.1" y1="58" x2="-1.1" y2="-254"/><line x1="1.1" y1="58" x2="1.1" y2="-254"/><line x1="3.3" y1="58" x2="3.3" y2="-254"/></g>
-      </g></g>
-
-      <!-- 9. Violin (with bow) -->
-      <g><g class="ins" transform="translate(284 158) scale(.8) rotate(-12) scale(.55) translate(0 45)">
-        <g transform="rotate(32)"><line x1="-2" y1="-152" x2="-2" y2="80"/><line x1="3" y1="-146" x2="3" y2="72" class="fine"/><rect x="-4.5" y="62" width="10" height="13" rx="2" class="dark"/><circle cx="-2" cy="-152" r="2" class="dark"/></g>
-        <path class="wood" d="M 0 -64 C 18 -64 30 -56 30 -40 C 30 -28 24 -22 19 -16 C 14 -12 14 6 19 10 C 28 16 36 26 36 42 C 36 62 20 72 0 72 C -20 72 -36 62 -36 42 C -36 26 -28 16 -19 10 C -14 6 -14 -12 -19 -16 C -24 -22 -30 -28 -30 -40 C -30 -56 -18 -64 0 -64 Z"/>
-        <path class="fine faint" transform="translate(0 4) scale(.9)" d="M 0 -64 C 18 -64 30 -56 30 -40 C 30 -28 24 -22 19 -16 C 14 -12 14 6 19 10 C 28 16 36 26 36 42 C 36 62 20 72 0 72 C -20 72 -36 62 -36 42 C -36 26 -28 16 -19 10 C -14 6 -14 -12 -19 -16 C -24 -22 -30 -28 -30 -40 C -30 -56 -18 -64 0 -64 Z"/>
-        <path class="fine" d="M 12 -8 C 8 2 16 12 12 22"/><circle cx="12" cy="-8" r="1.5" class="dark"/><circle cx="12" cy="22" r="1.5" class="dark"/>
-        <path class="fine" d="M -12 -8 C -8 2 -16 12 -12 22"/><circle cx="-12" cy="-8" r="1.5" class="dark"/><circle cx="-12" cy="22" r="1.5" class="dark"/>
-        <path d="M -10 20 Q 0 16 10 20" stroke-width="2"/>
-        <path class="dark" d="M -5 38 L -7 62 Q 0 65 7 62 L 5 38 Z"/>
-        <path class="fine faint" d="M -30 58 Q -22 66 -12 66"/>
-        <rect x="-4" y="-150" width="8" height="18" class="wood"/>
-        <path class="dark" d="M -3.5 -134 L 3.5 -134 L 5 -8 L -5 -8 Z"/>
-        <path class="wood" d="M 0 -150 C -9 -152 -10 -166 -2 -169 C 6 -171 10 -163 5 -159 C 1 -157 -1 -161 1 -163"/>
-        <line x1="-4" y1="-146" x2="-11" y2="-147"/><circle cx="-11" cy="-147" r="1.6" class="dark"/>
-        <line x1="-4" y1="-138" x2="-11" y2="-139"/><circle cx="-11" cy="-139" r="1.6" class="dark"/>
-        <line x1="4" y1="-142" x2="11" y2="-143"/><circle cx="11" cy="-143" r="1.6" class="dark"/>
-        <line x1="4" y1="-134" x2="11" y2="-135"/><circle cx="11" cy="-135" r="1.6" class="dark"/>
-        <g class="fine faint"><line x1="-3" y1="40" x2="-2.4" y2="-148"/><line x1="-1" y1="40" x2="-0.8" y2="-148"/><line x1="1" y1="40" x2="0.8" y2="-148"/><line x1="3" y1="40" x2="2.4" y2="-148"/></g>
-      </g></g>
-
-      <!-- 11. Harp -->
-      <g><g class="ins" transform="translate(387 680) scale(.8) rotate(-4) scale(.95) translate(0 -4)">
-        <g class="fine"><line x1="-28" y1="-54.1" x2="-28" y2="74.4"/><line x1="-23" y1="-54.6" x2="-23" y2="64.9" class="faint"/><line x1="-18" y1="-53.9" x2="-18" y2="55.4"/><line x1="-13" y1="-52.4" x2="-13" y2="45.9" class="faint"/><line x1="-8" y1="-50.6" x2="-8" y2="36.4"/><line x1="-3" y1="-48.9" x2="-3" y2="27" class="faint"/><line x1="2" y1="-47.6" x2="2" y2="17.5"/><line x1="7" y1="-47.4" x2="7" y2="8" class="faint"/><line x1="12" y1="-49" x2="12" y2="-1.5"/><line x1="17" y1="-51.4" x2="17" y2="-11" class="faint"/><line x1="22" y1="-53" x2="22" y2="-20.4"/><line x1="27" y1="-53.2" x2="27" y2="-29.9" class="faint"/></g>
-        <path class="wood" d="M 36 -46 L 46 -42 L -8 70 L -22 64 Z"/>
-        <g class="dark"><circle cx="28" cy="-27.8" r="1.4"/><circle cx="14" cy="-1.3" r="1.4"/><circle cx="0" cy="25.3" r="1.4"/><circle cx="-14" cy="51.8" r="1.4"/></g>
-        <path class="wood" d="M -42 -52 C -48 0 -44 34 -34 66 L -26 66 C -36 34 -40 0 -35 -50 Z"/>
-        <path class="wood" d="M -42 -54 C -26 -80 0 -50 14 -58 C 26 -64 38 -68 47 -44 L 36 -46 C 30 -58 22 -55 12 -50 C -2 -42 -22 -66 -36 -50 Z"/>
-        <g class="dark"><circle cx="-28" cy="-56.6" r="1"/><circle cx="-23" cy="-57.1" r="1"/><circle cx="-18" cy="-56.4" r="1"/><circle cx="-13" cy="-54.9" r="1"/><circle cx="-8" cy="-53.1" r="1"/><circle cx="-3" cy="-51.4" r="1"/><circle cx="2" cy="-50.1" r="1"/><circle cx="7" cy="-49.9" r="1"/><circle cx="12" cy="-51.5" r="1"/><circle cx="17" cy="-53.9" r="1"/><circle cx="22" cy="-55.5" r="1"/><circle cx="27" cy="-55.7" r="1"/></g>
-        <circle cx="-41" cy="-56" r="3" class="dark"/>
-        <path d="M -40 68 L -4 72"/>
-      </g></g>
-
-      <!-- 12. Harmonium (kirtan style) -->
-      <g><g class="ins" transform="translate(613 680) scale(.8) scale(1)">
-        <path class="wood" d="M -52 -28 L 52 -28 L 48 -48 L -48 -48 Z"/>
-        <g class="fine faint"><line x1="-50.0" y1="-32" x2="50.0" y2="-32"/><line x1="-49.6" y1="-36" x2="49.6" y2="-36"/><line x1="-49.2" y1="-40" x2="49.2" y2="-40"/><line x1="-48.8" y1="-44" x2="48.8" y2="-44"/></g>
-        <path class="wood" d="M -70 -10 L 70 -10 L 60 -28 L -60 -28 Z"/>
-        <path d="M -50 -12 L 50 -12 L 44 -26 L -44 -26 Z" style="fill:var(--keys)"/>
-        <g class="fine"><line x1="-44.1" y1="-12" x2="-38.8" y2="-26"/><line x1="-38.2" y1="-12" x2="-33.6" y2="-26"/><line x1="-32.4" y1="-12" x2="-28.5" y2="-26"/><line x1="-26.5" y1="-12" x2="-23.3" y2="-26"/><line x1="-20.6" y1="-12" x2="-18.1" y2="-26"/><line x1="-14.7" y1="-12" x2="-12.9" y2="-26"/><line x1="-8.8" y1="-12" x2="-7.8" y2="-26"/><line x1="-2.9" y1="-12" x2="-2.6" y2="-26"/><line x1="2.9" y1="-12" x2="2.6" y2="-26"/><line x1="8.8" y1="-12" x2="7.8" y2="-26"/><line x1="14.7" y1="-12" x2="12.9" y2="-26"/><line x1="20.6" y1="-12" x2="18.1" y2="-26"/><line x1="26.5" y1="-12" x2="23.3" y2="-26"/><line x1="32.4" y1="-12" x2="28.5" y2="-26"/><line x1="38.2" y1="-12" x2="33.6" y2="-26"/><line x1="44.1" y1="-12" x2="38.8" y2="-26"/></g>
-        <g class="dark" stroke="none" style="fill-opacity:.75"><path d="M -40.5 -26 L -37.2 -26 L -39.7 -19 L -43.2 -19 Z"/><path d="M -35.3 -26 L -32 -26 L -34.2 -19 L -37.7 -19 Z"/><path d="M -25 -26 L -21.6 -26 L -23.1 -19 L -26.7 -19 Z"/><path d="M -19.8 -26 L -16.5 -26 L -17.6 -19 L -21.1 -19 Z"/><path d="M -14.6 -26 L -11.3 -26 L -12.1 -19 L -15.6 -19 Z"/><path d="M -4.2 -26 L -0.9 -26 L -1 -19 L -4.5 -19 Z"/><path d="M 0.9 -26 L 4.2 -26 L 4.5 -19 L 1 -19 Z"/><path d="M 11.3 -26 L 14.6 -26 L 15.6 -19 L 12.1 -19 Z"/><path d="M 16.5 -26 L 19.8 -26 L 21.1 -19 L 17.6 -19 Z"/><path d="M 21.6 -26 L 25 -26 L 26.7 -19 L 23.1 -19 Z"/><path d="M 32 -26 L 35.3 -26 L 37.7 -19 L 34.2 -19 Z"/><path d="M 37.2 -26 L 40.5 -26 L 43.2 -19 L 39.7 -19 Z"/></g>
-        <rect class="wood" x="-70" y="-10" width="140" height="40" rx="2"/>
-        <line x1="-70" y1="2" x2="70" y2="2" class="fine"/>
-        <g class="dark"><circle cx="-56" cy="-4" r="2.4"/><circle cx="-42" cy="-4" r="2.4"/><circle cx="-28" cy="-4" r="2.4"/><circle cx="-14" cy="-4" r="2.4"/><circle cx="0" cy="-4" r="2.4"/><circle cx="14" cy="-4" r="2.4"/><circle cx="28" cy="-4" r="2.4"/><circle cx="42" cy="-4" r="2.4"/><circle cx="56" cy="-4" r="2.4"/></g>
-        <rect x="-50" y="8" width="100" height="16" rx="8" class="fine"/>
-        <g class="fine faint"><path d="M -40 16 Q -30 10 -20 16 Q -10 22 0 16 Q 10 10 20 16 Q 30 22 40 16"/></g>
-        <rect x="-66" y="30" width="10" height="4" rx="1" class="dark"/><rect x="56" y="30" width="10" height="4" rx="1" class="dark"/>
-      </g></g>
-
-    </g>
-
-    <!-- Wordmark -->
-    <g class="title-group">
-      <text class="word" x="500" y="400" text-anchor="middle">Ānanda Saṅgam</text>
-      <text class="skt" x="500" y="490" text-anchor="middle">आनन्द सङ्गम</text>
-      <text class="tag" x="500" y="540" text-anchor="middle">Kirtan à Québec</text>
-    </g>
-  </svg>
-  <div class="scroll-cue" aria-hidden="true"></div>
+  <svg class="hero-mark" viewBox="0 0 48 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3.5 C19 9.5 19 19.5 24 26 C29 19.5 29 9.5 24 3.5 Z"/><path d="M24 26 C17.5 24 12.5 18 11.5 10 C17.5 12 22 17.5 24 26"/><path d="M24 26 C30.5 24 35.5 18 36.5 10 C30.5 12 26 17.5 24 26"/><path d="M23 26.8 C15 27.2 7.5 23.5 3.5 17.5 C10.5 16.5 18 20 23 26.8"/><path d="M25 26.8 C33 27.2 40.5 23.5 44.5 17.5 C37.5 16.5 30 20 25 26.8"/><path d="M15 29.8 Q24 31.6 33 29.8"/></g></svg>
+  <div aria-hidden="true">
+    <div class="hero-word">Ānanda Saṅgam</div>
+    <div class="hero-skt">आनन्द सङ्गम</div>
+    <div class="hero-tag">Kirtan à Québec</div>
+  </div>
 </header>
 
 <main>
@@ -1055,13 +875,18 @@
   <!-- ================= PRÉSENTATION ================= -->
   <section class="content about">
     <div class="wrap">
-      <div class="ornament" aria-hidden="true"><span></span><svg class="lotus-line" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3.5 C19 9.5 19 19.5 24 26 C29 19.5 29 9.5 24 3.5 Z"/><path d="M24 26 C17.5 24 12.5 18 11.5 10 C17.5 12 22 17.5 24 26"/><path d="M24 26 C30.5 24 35.5 18 36.5 10 C30.5 12 26 17.5 24 26"/><path d="M23 26.8 C15 27.2 7.5 23.5 3.5 17.5 C10.5 16.5 18 20 23 26.8"/><path d="M25 26.8 C33 27.2 40.5 23.5 44.5 17.5 C37.5 16.5 30 20 25 26.8"/><path d="M15 29.8 Q24 31.6 33 29.8"/></g></svg><span></span></div>
+      <div class="ornament" aria-hidden="true"><span></span><svg class="diya-line" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3.5 C20.6 8.4 20.2 12 21.3 14.4 C22.2 16.4 25.8 16.4 26.7 14.4 C27.8 12 27.4 8.4 24 3.5 Z"/><path d="M24 9.6 C23 11.4 23 13.4 24 14.6 C25 13.4 25 11.4 24 9.6 Z"/><path d="M24 16.6 V19.4"/><path d="M6 19.4 H42 C40 25.6 33 28.8 24 28.8 C15 28.8 8 25.6 6 19.4 Z"/><path d="M19 28.8 L18 31 H30 L29 28.8"/></g></svg><span></span></div>
 
-      <p><i>Ānanda</i> (joie profonde, béatitude) <i>Saṅgam</i> (confluence, rencontre) est une expression sanskrite qui peut se traduire par «&nbsp;Rencontre dans la félicité&nbsp;» ou «&nbsp;Union dans la joie profonde&nbsp;». Ce nom de groupe incarne le point de rencontre où les sons et les âmes s’unissent, comme des rivières qui se rejoignent, pour créer un espace de bonheur et de bienveillance partagés.</p>
+      <p><i>Ānanda</i> (joie profonde) <i>Saṅgam</i> (confluence) est une expression sanskrite qui peut se traduire par «&nbsp;Rencontre dans la félicité&nbsp;» ou «&nbsp;Union dans la joie profonde&nbsp;». Ce nom de groupe incarne le point de rencontre où les sons et les âmes s’unissent, comme des rivières qui se rejoignent, pour créer un espace de bonheur et de bienveillance partagés.</p>
 
       <p>Nous sommes un nouveau collectif musical de Québec (instruments variés, voix) et nous vous invitons à découvrir le kirtan : un chant collectif de mantras issus principalement des traditions hindoue et bouddhiste. Au fil des mélodies, nos voix s’unissent pour nous offrir un moment de communion par le son et révéler la paix du cœur.</p>
 
-      <p>Le kirtan est semblable à un feu sacré que l’on allume ensemble. Portés par les chants et la musique de notre collectif, nous vous offrons un espace bienveillant, accueillant et sans jugement pour vous libérer de ce qui vous pèse, accueillir l’instant présent et repartir plus légers, libres et alignés avec votre essence véritable. Ensemble, nous élèverons nos voix et nos cœurs pour rejoindre une vibration harmonieuse qui transcende le temps et l’espace.</p>
+      <figure class="inline-photo">
+        <img src="partiecl.webp" alt="Les membres d’Ānanda Saṅgam réunis avec leurs instruments" width="1000" height="659" loading="lazy" decoding="async">
+        <figcaption>Une partie des membres du collectif Ānanda Saṅgam au <a class="soft" href="https://centrevie.com/" target="_blank" rel="noopener">Centre Vie</a></figcaption>
+      </figure>
+
+      <p>Le kirtan est semblable à un feu sacré que l’on allume ensemble. Portés par les chants et la musique de notre collectif, nous vous offrons un espace bienveillant, accueillant et sans jugement pour vous libérer de ce qui vous pèse, accueillir l’instant présent et repartir plus légers, libres et alignés avec votre essence véritable. Ensemble, nous élèverons nos voix et nos cœurs pour rejoindre une vibration harmonieuse qui transcende le temps et l’espace. Chacun est invité à y apporter sa propre couleur, en toute ouverture.</p>
 
       <p>Tout le monde est bienvenu. Invitez vos amis et venez comme vous êtes, aucune expérience en chant n’est nécessaire.</p>
 
@@ -1079,7 +904,7 @@
       <div class="events">
         <img class="cal-yantra" src="ganyan.png" alt="Ganesh Yantra" width="300" height="300" loading="lazy">
         <h2>Prochain Kirtan</h2>
-        <div class="ornament" aria-hidden="true"><span></span><svg class="lotus-line" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3.5 C19 9.5 19 19.5 24 26 C29 19.5 29 9.5 24 3.5 Z"/><path d="M24 26 C17.5 24 12.5 18 11.5 10 C17.5 12 22 17.5 24 26"/><path d="M24 26 C30.5 24 35.5 18 36.5 10 C30.5 12 26 17.5 24 26"/><path d="M23 26.8 C15 27.2 7.5 23.5 3.5 17.5 C10.5 16.5 18 20 23 26.8"/><path d="M25 26.8 C33 27.2 40.5 23.5 44.5 17.5 C37.5 16.5 30 20 25 26.8"/><path d="M15 29.8 Q24 31.6 33 29.8"/></g></svg><span></span></div>
+        <div class="ornament" aria-hidden="true"><span></span><svg class="diya-line" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3.5 C20.6 8.4 20.2 12 21.3 14.4 C22.2 16.4 25.8 16.4 26.7 14.4 C27.8 12 27.4 8.4 24 3.5 Z"/><path d="M24 9.6 C23 11.4 23 13.4 24 14.6 C25 13.4 25 11.4 24 9.6 Z"/><path d="M24 16.6 V19.4"/><path d="M6 19.4 H42 C40 25.6 33 28.8 24 28.8 C15 28.8 8 25.6 6 19.4 Z"/><path d="M19 28.8 L18 31 H30 L29 28.8"/></g></svg><span></span></div>
         <ul class="event-list">
           <li class="event-empty"><span>Le groupe vous prépare un moment magique,<br>la date sera dévoilée bientôt&nbsp;!</span></li>
         </ul>
@@ -1090,23 +915,24 @@
   <!-- ================= RÉPERTOIRE ================= -->
   <section class="content chants">
     <div class="wrap-wide">
-      <div class="rep-om" aria-hidden="true"><svg class="rep-rays" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-linecap="round" opacity=".4"><path stroke-width="1.4" d="M60 29 L60 5 M75.5 33.15 L87.5 12.37 M86.85 44.5 L107.63 32.5 M91 60 L115 60 M86.85 75.5 L107.63 87.5 M75.5 86.85 L87.5 107.63 M60 91 L60 115 M44.5 86.85 L32.5 107.63 M33.15 75.5 L12.37 87.5 M29 60 L5 60 M33.15 44.5 L12.37 32.5 M44.5 33.15 L32.5 12.37"/><path stroke-width="1" opacity=".7" d="M68.54 28.12 L71.91 15.57 M83.33 36.67 L92.53 27.47 M91.88 51.46 L104.43 48.09 M91.88 68.54 L104.43 71.91 M83.33 83.33 L92.53 92.53 M68.54 91.88 L71.91 104.43 M51.46 91.88 L48.09 104.43 M36.67 83.33 L27.47 92.53 M28.12 68.54 L15.57 71.91 M28.12 51.46 L15.57 48.09 M36.67 36.67 L27.47 27.47 M51.46 28.12 L48.09 15.57"/></g></svg><span>ॐ</span></div>
-      <h2>Répertoire</h2>
-      <p class="rep-count" id="rep-count" hidden></p>
+      <hr class="f-rule rep-rule">
+      <!-- ॐ avec rayons : masqué pour l'instant (retirer « hidden » pour le réafficher) -->
+      <div class="rep-om" aria-hidden="true" hidden><svg class="rep-rays" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-linecap="round" opacity=".4"><path stroke-width="1.4" d="M60 29 L60 5 M75.5 33.15 L87.5 12.37 M86.85 44.5 L107.63 32.5 M91 60 L115 60 M86.85 75.5 L107.63 87.5 M75.5 86.85 L87.5 107.63 M60 91 L60 115 M44.5 86.85 L32.5 107.63 M33.15 75.5 L12.37 87.5 M29 60 L5 60 M33.15 44.5 L12.37 32.5 M44.5 33.15 L32.5 12.37"/><path stroke-width="1" opacity=".7" d="M68.54 28.12 L71.91 15.57 M83.33 36.67 L92.53 27.47 M91.88 51.46 L104.43 48.09 M91.88 68.54 L104.43 71.91 M83.33 83.33 L92.53 92.53 M68.54 91.88 L71.91 104.43 M51.46 91.88 L48.09 104.43 M36.67 83.33 L27.47 92.53 M28.12 68.54 L15.57 71.91 M28.12 51.46 L15.57 48.09 M36.67 36.67 L27.47 27.47 M51.46 28.12 L48.09 15.57"/></g></svg><span>ॐ</span></div>
+      <h2 id="rep-title">Répertoire</h2>
       <p class="lede">Voici une sélection de chants de différents artistes que nous apprécions, tirés de YouTube, ainsi que quelques enregistrements démo bruts, afin de vous faire découvrir notre univers musical et les mantras qui nous inspirent. Cette liste, bien sûr non exhaustive, vous donnera un aperçu des mélodies et des vibrations qui nous animent.</p>
       <p class="lede">Nous nous inspirons de certaines de ces pièces en les réinterprétant à notre façon, avec nos voix et nos instruments, tout en y apportant notre touche personnelle. Notre répertoire s’enrichit également de compositions originales créées par nos musiciens.</p>
       <p class="lede lede-last">Et parce que la musique est avant tout une aventure de partage et de découverte, vos suggestions et vos coups de cœur sont toujours les bienvenus, écrivez-nous&nbsp;!</p>
 
       <div class="find" role="search">
         <label class="find-box">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
           <input type="search" id="find-input" placeholder="Rechercher un chant" autocomplete="off" spellcheck="false"
                  role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" aria-label="Trouver un chant par titre, artiste ou paroles">
         </label>
         <ul class="find-list" id="find-list" role="listbox" aria-label="Chants trouvés" hidden></ul>
       </div>
 
-      <button class="jb-btn" id="jb-open" type="button" aria-haspopup="dialog" title="Écouter du kirtan en continu"><span class="jb-play" aria-hidden="true"></span><span class="jb-txt"><span class="jb-t1">&Eacute;couter du kirtan en continu</span><span class="jb-t2">Les chants s&rsquo;encha&icirc;nent au hasard</span></span></button>
+      <button class="jb-btn" id="jb-open" type="button" aria-haspopup="dialog" title="Écouter du kirtan en continu"><span class="jb-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2.9 4.3 2.6l2.4 4.8c1.1 1.7 2.3 2.6 4.3 2.6H21"/><path d="M3 17h3.5c1.6 0 2.7-.6 3.6-1.7M14 8.7c.9-1.1 2-1.7 3.5-1.7H21"/><path d="M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/></svg><span class="jb-t1">&Eacute;couter du kirtan en continu</span></span></button>
 
       <div class="players">
         <figure class="chant" data-id="F6BcPj42bUg" data-start="3:41">
@@ -2147,17 +1973,15 @@
 </main>
 
 <footer>
-  <div class="ornament" aria-hidden="true"><span></span><svg class="lotus-line" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3.5 C19 9.5 19 19.5 24 26 C29 19.5 29 9.5 24 3.5 Z"/><path d="M24 26 C17.5 24 12.5 18 11.5 10 C17.5 12 22 17.5 24 26"/><path d="M24 26 C30.5 24 35.5 18 36.5 10 C30.5 12 26 17.5 24 26"/><path d="M23 26.8 C15 27.2 7.5 23.5 3.5 17.5 C10.5 16.5 18 20 23 26.8"/><path d="M25 26.8 C33 27.2 40.5 23.5 44.5 17.5 C37.5 16.5 30 20 25 26.8"/><path d="M15 29.8 Q24 31.6 33 29.8"/></g></svg><span></span></div>
-  <span class="f-name">Ānanda Saṅgam</span>
-  <span class="f-skt">आनन्द सङ्गम</span>
-  <div class="f-block">
-    <span class="f-tag">Kirtan à Québec</span>
-    <div class="f-social">
-      <a class="fb-btn" href="https://www.facebook.com/share/1CHtgdt8px/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Page Facebook</a>
-      <a class="fb-btn" href="mailto:raffael.jomphe@gmail.com?subject=Kirtan%20%C4%80nanda%20Sa%E1%B9%85gam"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 7 L12 13 L20.2 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Contact</a>
-    </div>
-  </div>
-  <p class="f-note">Note : L'ensemble des chants provient de sources publiques sur YouTube et est proposé à titre strictement pédagogique et pratique pour les musiciens de kirtan, sans atteinte au droit d'auteur, dans une démarche d'intérêt public.</p>
+  <hr class="f-rule">
+  <button class="f-top" type="button" aria-label="Remonter en haut de la page" title="Remonter en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <script>
+    // Remonte instantanément (« instant » passe outre le défilement doux de la page)
+    document.querySelector('.f-top').addEventListener('click', function () {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+  </script>
+  <p class="f-note">Note&nbsp;: Les chants et références proposés proviennent de vidéos accessibles publiquement sur YouTube et sont rassemblés à titre strictement pédagogique et pratique pour les musiciens de kirtan, afin de faciliter l’apprentissage de ceux-ci. L’objectif n’est en aucun cas de porter atteinte aux droits d’auteur&nbsp;: les artistes originaux sont crédités et un lien vers la vidéo YouTube d’origine est inclus.</p>
 </footer>
 
 <!-- Mini-lecteur fixe : reste visible en bas de l'écran pendant l'écoute -->
@@ -2183,15 +2007,7 @@
   </div>
 </aside>
 
-<!-- Nombre de chants sous « Répertoire », compté à partir de la liste -->
-<script>
-  (function () {
-    var n = document.querySelectorAll('.chants .players > .chant').length, el = document.getElementById('rep-count');
-    if (n && el) { el.textContent = n; el.hidden = false; }
-  })();
-</script>
-
-<!-- Tirage secret pour les musiciens : toucher 7 fois le ॐ de Répertoire -->
+<!-- Tirage secret pour les musiciens : toucher 7 fois le titre « Répertoire » -->
 <div class="roll" id="roll" role="dialog" aria-modal="true" aria-label="7 chants au hasard" hidden>
   <div class="roll-panel">
     <button class="roll-close" type="button" aria-label="Fermer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
@@ -2495,8 +2311,8 @@
       });
     }
 
-    // Tirage secret : 7 touchers rapprochés sur le ॐ → 7 chants au hasard
-    var om = document.querySelector('.rep-om'), roll = document.getElementById('roll'),
+    // Tirage secret : 7 touchers rapprochés sur le titre « Répertoire » → 7 chants au hasard
+    var om = document.getElementById('rep-title'), roll = document.getElementById('roll'),
         list = document.getElementById('roll-list'), taps = 0, last = 0;
     function syncLock() {
       document.documentElement.classList.toggle('roll-lock', !(roll.hidden && acc.hidden && lyr.hidden && jb.hidden && ml.hidden));
