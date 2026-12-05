@@ -225,6 +225,7 @@
   .mus-ov { z-index: 120; }
   .mus-panel { max-width: 520px; }
   .mus-lock p { margin: 0 0 1.2rem; color: var(--ink-soft); font-size: .95rem; }
+  .mus-lock .mus-intro { margin: 0 2.4rem .7rem; font-size: 1.02rem; line-height: 1.45; color: var(--ink); text-wrap: balance; }
   .mus-lock form { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
   .mus-lock input {
     width: 100%; max-width: 260px; padding: .7em 1.1em; border-radius: 999px; text-align: center;
@@ -2165,10 +2166,9 @@
 <div class="roll mus-ov" id="mus" role="dialog" aria-modal="true" aria-labelledby="mus-title" hidden>
   <div class="roll-panel mus-panel">
     <button class="roll-close" type="button" aria-label="Fermer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-    <p class="acc-kicker">Section musiciens</p>
     <div class="mus-lock">
+      <p class="mus-intro">Espace réservé aux musiciens du groupe pour la pratique</p>
       <h2 id="mus-title">Mot de passe</h2>
-      <p>Espace réservé aux musiciens du collectif.</p>
       <form autocomplete="off">
         <input type="password" name="mus-pw" aria-label="Mot de passe" autocapitalize="off" autocorrect="off" spellcheck="false">
         <p class="mus-err" aria-live="polite"></p>
@@ -2176,6 +2176,7 @@
       </form>
     </div>
     <div class="mus-card" hidden>
+      <p class="acc-kicker">Section musiciens</p>
       <h2>Pratique en groupe</h2>
       <ol class="mus-list">
       <li data-mus="F6BcPj42bUg"><h3>Om Gam Ganapataye Namaha</h3><span class="by">Edo &amp; Jö</span><p class="ch">Bm D A</p><p class="w">Om Gam Ganapataye Namaha<br>Sharanam Ganesha<br>Ganesha Sharanam</p></li>
