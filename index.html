@@ -220,6 +220,33 @@
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent), 0 12px 26px -18px var(--shadow);
   }
   .contact-block .fb-btn .ico { width: 1.25em; height: 1.25em; }
+  .contact-block .mus-btn { font-family: inherit; color: var(--ink); cursor: pointer; }
+  /* ---------- Section musiciens (mot de passe « om », simple barrière pour les visiteurs) ---------- */
+  .mus-ov { z-index: 120; }
+  .mus-panel { max-width: 520px; }
+  .mus-lock p { margin: 0 0 1.2rem; color: var(--ink-soft); font-size: .95rem; }
+  .mus-lock form { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+  .mus-lock input {
+    width: 100%; max-width: 260px; padding: .7em 1.1em; border-radius: 999px; text-align: center;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent); background: #fffdf9;
+    font: inherit; font-size: 1rem; color: var(--ink); letter-spacing: .08em; outline: none;
+  }
+  .mus-lock input:focus { border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent); }
+  .mus-lock .fb-btn { font: inherit; font-size: .92rem; cursor: pointer; margin-top: .2rem; }
+  .mus-err { min-height: 1.3em; margin: 0 !important; font-size: .85rem !important; color: #a3452c !important; }
+  .mus-lock.bad input { animation: mus-shake .4s ease; border-color: #a3452c; }
+  @keyframes mus-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .mus-lock.bad input { animation: none; } }
+  .mus-list { list-style: none; margin: 0; padding: 0; text-align: center; counter-reset: mus; }
+  .mus-list li { counter-increment: mus; padding: 1.3rem 0; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+  .mus-list li:first-child { border-top: 0; padding-top: .2rem; }
+  .mus-list h3 { margin: 0; font-family: "EB Garamond", serif; font-weight: 400; font-size: 1.35rem; line-height: 1.2; }
+  .mus-list h3::before { content: counter(mus) ". "; color: var(--accent); }
+  .mus-list .by { display: block; margin: .25rem 0 .6rem; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); }
+  .mus-list .ch { margin: 0 0 .5rem; font-weight: 700; font-size: 1.12rem; letter-spacing: .06em; word-spacing: .5em; color: var(--ink); }
+  .mus-list .pt { font-weight: 400; font-size: .85rem; letter-spacing: .04em; word-spacing: normal; font-style: italic; color: var(--accent); margin-right: .3em; }
+  .mus-list .player { max-width: 400px; margin: 0 auto .9rem; text-align: left; }
+  .mus-list .w { margin: 0; font-size: .98rem; line-height: 1.6; color: var(--ink); }
   /* Boutons : texte coloré sur fond clair, bordure couleur d'accent */
   .fb-btn {
     display: inline-flex; align-items: center; gap: .55em; margin-top: .8rem;
@@ -943,6 +970,7 @@
         <p class="contact">Questions, commentaires, booking&nbsp;:</p>
         <a class="fb-btn" href="mailto:raffael.jomphe@gmail.com?subject=Kirtan%20%C4%80nanda%20Sa%E1%B9%85gam"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 7 L12 13 L20.2 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>raffael.jomphe@gmail.com</a>
         <a class="fb-btn" href="https://www.facebook.com/share/1CHtgdt8px/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Page Facebook</a>
+        <button class="fb-btn mus-btn" id="mus-open" type="button" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5l10-2v12"/><ellipse cx="6.5" cy="17.5" rx="2.5" ry="2"/><ellipse cx="16.5" cy="15.5" rx="2.5" ry="2"/></g></svg>Section musiciens</button>
       </div>
 
       <hr class="f-rule ev-rule">
@@ -2133,6 +2161,37 @@
   </div>
 </div>
 
+<!-- Section musiciens : mot de passe « om » (pas une vraie sécurité, juste pour démarquer la pratique) -->
+<div class="roll mus-ov" id="mus" role="dialog" aria-modal="true" aria-labelledby="mus-title" hidden>
+  <div class="roll-panel mus-panel">
+    <button class="roll-close" type="button" aria-label="Fermer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <p class="acc-kicker">Section musiciens</p>
+    <div class="mus-lock">
+      <h2 id="mus-title">Mot de passe</h2>
+      <p>Espace réservé aux musiciens du collectif.</p>
+      <form autocomplete="off">
+        <input type="password" name="mus-pw" aria-label="Mot de passe" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <p class="mus-err" aria-live="polite"></p>
+        <button class="fb-btn" type="submit">Entrer</button>
+      </form>
+    </div>
+    <div class="mus-card" hidden>
+      <h2>Pratique en groupe</h2>
+      <ol class="mus-list">
+      <li data-mus="F6BcPj42bUg"><h3>Om Gam Ganapataye Namaha</h3><span class="by">Edo &amp; Jö</span><p class="ch">Bm D A</p><p class="w">Om Gam Ganapataye Namaha<br>Sharanam Ganesha<br>Ganesha Sharanam</p></li>
+      <li data-mus="E8554SACUr8"><h3>Om Namah Shivaya</h3><span class="by">Steve Gold</span><p class="ch">D G</p><p class="ch"><span class="pt">2e partie</span> Bm A D Bm A G</p><p class="w">Namo Namo<br>Om Namah Shivaya Om Shanti<br>Om Namah Shivaya Hari Om Namah Shivaya</p></li>
+      <li data-mus="p1kyYXK-coQ"><h3>Hare Krishna</h3><span class="by">Satyaa &amp; Pari</span><p class="ch">Dm C Dm Dm C Dm F C Dm</p><p class="w">Hare Krishna Hare Krishna<br>Krishna Krishna Hare Hare<br>Hare Rama Hare Rama<br>Rama Rama Hare Hare</p></li>
+      <li data-mus="OOHOHs12HFc"><h3>Aad Guray Nameh</h3><span class="by">Snatam Kaur</span><p class="ch">A D A F#m D A F#m D A F#m E A</p><p class="w">Aad Guray Nameh<br>Jugaad Guray Nameh<br>Sat Guray Nameh<br>Siri Guru Dayvay Nameh</p></li>
+      <li data-mus="8YcocxPjZ3o"><h3>Shankara Karunakara</h3><span class="by">Mooji</span><p class="ch">Am G F Am</p><p class="ch"><span class="pt">2e partie</span> Am C G Am</p><p class="w">Shankara Karunakara<br>Jagadeeshwara Parameshwara</p></li>
+      <li data-mus="FHNI79CL2Js"><h3>Ek Ong Kar Sat Nam Siri Wahe Guru</h3><span class="by">Snatam Kaur</span><p class="ch">Dm F C G</p><p class="w">Ek Ong Kar<br>Sat Nam<br>Siri Wahe Guru</p></li>
+      <li data-mus="C9IdlwdCIqE"><h3>Sita Ram</h3><span class="by">Adam Bauer</span><p class="ch">A F#m D E</p><p class="w">Sita Ram<br>Sri Ram Jai Ram Jai Jai Ram<br>Jaya Bajrangbali, Jaya Hanuman</p></li>
+      <li data-mus="_wf0CPZqaWA"><h3>Om Namo Amitabhaya</h3><span class="by">Kirsty Ka &amp; Immanuel</span><p class="ch">F Am G</p><p class="w">Om Namo Amitabhaya<br>Buddhaya, Dharmaya, Sanghaya</p></li>
+      <li data-mus="15qsLSDx4b0"><h3>Om Mani Padme Hum</h3><span class="by">Boris Grebenshikov</span><p class="ch">A D A A E A E A</p><p class="w">Om Mani Padme Hum</p></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
 <script>
   // Lecteur audio : un seul élément <audio> partagé, fichiers locaux dans exc/ (rien n'est chargé avant le clic)
   (function () {
@@ -3034,6 +3093,58 @@
       else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); mark((sel - 1 + hits.length) % hits.length); }
       else if (e.key === 'Enter') { e.preventDefault(); if (hits[sel]) go(hits[sel]); }
       else if (e.key === 'Escape') { if (list.hidden) input.value = ''; close(); }
+    });
+  })();
+</script>
+<script>
+  // Section musiciens : bouton sous « Page Facebook », mot de passe « om » (casse ignorée), retenu dans le navigateur
+  (function () {
+    var ov = document.getElementById('mus'), btn = document.getElementById('mus-open');
+    var lock = ov.querySelector('.mus-lock'), card = ov.querySelector('.mus-card'), form = lock.querySelector('form'),
+        input = form.querySelector('input'), err = lock.querySelector('.mus-err'), last = null;
+    function ok() { try { return localStorage.getItem('mus-ok') === '1'; } catch (e) { return false; } }
+    function show(unlocked) {
+      lock.hidden = unlocked; card.hidden = !unlocked;
+      if (unlocked) { ov.removeAttribute('aria-labelledby'); ov.setAttribute('aria-label', 'Pratique en groupe'); }
+      else { ov.removeAttribute('aria-label'); ov.setAttribute('aria-labelledby', 'mus-title'); }
+    }
+    function open() {
+      last = document.activeElement;
+      show(ok()); err.textContent = ''; input.value = ''; lock.classList.remove('bad');
+      ov.hidden = false; ov.classList.add('open'); ov.scrollTop = 0;
+      document.documentElement.classList.add('roll-lock');
+      (ok() ? ov.querySelector('.roll-close') : input).focus({ preventScroll: true });
+    }
+    function close() {
+      ov.classList.remove('open'); ov.hidden = true;
+      document.documentElement.classList.remove('roll-lock');
+      if (last && last.focus) last.focus({ preventScroll: true });
+    }
+    // lecteur de chaque chant : copie de celui du répertoire (même départ), branché sur le lecteur commun
+    card.querySelectorAll('li[data-mus]').forEach(function (li) {
+      var src = document.querySelector('.chants .chant[data-id="' + li.dataset.mus + '"]');
+      if (!src) return;
+      var pl = src.querySelector('.player').cloneNode(true), t = document.createElement('span'), a = document.createElement('span');
+      t.className = 'chant-title'; t.hidden = true; t.textContent = src.querySelector('.chant-title').textContent;
+      a.className = 'chant-artist'; a.hidden = true; a.textContent = src.querySelector('.chant-artist').textContent;
+      li.classList.add('chant'); li.dataset.id = li.dataset.mus; li.dataset.start = src.dataset.start;
+      li.appendChild(t); li.appendChild(a);
+      li.insertBefore(pl, li.querySelector('.ch'));
+    });
+    btn.addEventListener('click', open);
+    ov.querySelector('.roll-close').addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) close(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (input.value.trim().toLowerCase() === 'om') {
+        try { localStorage.setItem('mus-ok', '1'); } catch (x) {}
+        show(true); ov.scrollTop = 0; ov.querySelector('.roll-close').focus({ preventScroll: true });
+      } else {
+        err.textContent = 'Mot de passe incorrect';
+        lock.classList.remove('bad'); void lock.offsetWidth; lock.classList.add('bad');
+        input.select();
+      }
     });
   })();
 </script>
