@@ -177,7 +177,11 @@
   .about p.contact { margin-bottom: 0; }
   /* ---------- Prochain kirtan ---------- */
   /* Prochain kirtan : sans encadré, posé directement sur la page */
-  .events { max-width: 520px; margin: 4rem auto 0; text-align: center; }
+  .events { max-width: 520px; margin: 0 auto; text-align: center; }
+  /* Ligne entre les boutons de contact et « Prochain Kirtan » : même largeur que celle du répertoire,
+     espaces visuels identiques à ceux sous « Prochain Kirtan » (texte → ligne → « Répertoire ») */
+  hr.f-rule.ev-rule { width: min(940px, calc(100vw - 32px)); max-width: none; margin: 3.3rem 0 2.75rem 50%; transform: translateX(-50%); }
+  @media (max-width: 600px) { hr.f-rule.ev-rule { margin-top: 2.8rem; margin-bottom: 2.05rem; } }
   .events h2 { margin: 0 0 1rem; }
   .events .ornament { margin: 0 auto 1.9rem; }
   .diya-line { width: 44px; height: auto; display: block; color: var(--accent); }
@@ -228,7 +232,7 @@
     background: color-mix(in srgb, var(--accent) 12%, var(--bg));
   }
   @media (max-width: 600px) {
-    .events { margin-top: 3rem; }
+    .events { margin-top: 0; }
   }
   a.soft {
     color: var(--ink); text-decoration: none;
@@ -383,30 +387,31 @@
 
   /* ---------- Recherche d'un chant ---------- */
   .find { position: relative; max-width: 400px; margin: 0 auto 1.8rem; }
+  /* Même style que les boutons de contact et « Écouter du kirtan en continu » */
   .find-box {
-    display: flex; align-items: center; gap: .75rem;
-    padding: .4rem 1.1rem .4rem .4rem; border-radius: 999px; cursor: text;
-    background: #fffdf9; border: 1.5px solid color-mix(in srgb, var(--accent) 65%, transparent);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 9%, transparent), 0 14px 30px -20px var(--shadow);
-    transition: border-color .3s, box-shadow .3s;
+    display: flex; align-items: center; gap: .6em; font-size: .98rem;
+    padding: 4px 1.4em 4px 4px; border-radius: 999px; cursor: text;
+    background: #fffdf9; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow: 0 10px 24px -20px var(--shadow);
+    transition: border-color .25s, box-shadow .25s;
   }
   .find-box:hover { border-color: var(--accent); }
   .find-box:focus-within {
     border-color: var(--accent);
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent), 0 16px 34px -18px var(--shadow);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent), 0 12px 26px -18px var(--shadow);
   }
-  /* Loupe dans une pastille safran, comme le bouton « Écouter du kirtan en continu » */
+  /* Loupe dans un rond safran plein, comme les boutons ▶ des lecteurs (plus facile à repérer) */
   .find-box svg {
-    width: 40px; height: 40px; flex: none; padding: 11px; box-sizing: border-box;
-    border-radius: 50%; background: var(--accent); color: #fff;
+    width: 38px; height: 38px; flex: none; padding: 10px; box-sizing: border-box;
+    border-radius: 50%; background: var(--accent); color: #fffaf2;
   }
   .find input {
-    flex: 1; min-width: 0; border: 0; outline: 0; background: none;
-    font: 400 1.08rem/1.4 "Mulish", sans-serif; color: var(--ink);
+    flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0;
+    font: 400 1em/1.2 "Mulish", sans-serif; letter-spacing: .02em; color: var(--ink);
   }
-  .find input::placeholder { color: var(--ink); opacity: .62; }
+  .find input::placeholder { color: var(--ink); opacity: 1; }
   /* « Rechercher un chant » centré dans toute la barre (le décalage compense la loupe à gauche) */
-  .find input:placeholder-shown { text-align: center; padding-right: calc(40px + .75rem - .7rem); }
+  .find input:placeholder-shown { text-align: center; padding-right: 28px; }
   .find input::-webkit-search-cancel-button { display: none; }
   .find-list {
     position: absolute; left: 0; right: 0; top: calc(100% + .45rem); z-index: 20;
@@ -473,21 +478,23 @@
     padding: 0; border: 0; background: none; cursor: pointer; text-align: center;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Même style que les boutons de contact (courriel, Facebook) */
   .jb-pill {
-    display: flex; align-items: center; justify-content: center; gap: .7rem;
-    padding: .75rem 1.25rem; border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 16%, #fffaf2);
-    border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
-    color: var(--ink);
-    box-shadow: 0 12px 26px -20px var(--shadow);
-    transition: transform .3s ease, filter .3s, box-shadow .3s;
+    display: flex; align-items: center; justify-content: center; gap: .55em; font-size: .98rem;
+    padding: .85em 1.4em; border-radius: 999px;
+    background: #fffdf9; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    color: var(--ink); box-shadow: 0 10px 24px -20px var(--shadow);
+    transition: border-color .25s, box-shadow .25s, transform .25s;
   }
-  .jb-pill svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
-  .jb-t1 { font: 600 .82rem/1.2 "Mulish", sans-serif; letter-spacing: 2.2px; text-transform: uppercase; }
-  .jb-btn:hover .jb-pill, .jb-btn:focus-visible .jb-pill { transform: translateY(-1px); filter: brightness(1.05); border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 12%, transparent), 0 14px 28px -18px var(--shadow); }
+  .jb-pill svg { width: 1.25em; height: 1.25em; flex: none; color: var(--accent); }
+  .jb-t1 { font: 400 1em/1.2 "Mulish", sans-serif; letter-spacing: .02em; }
+  .jb-btn:hover .jb-pill, .jb-btn:focus-visible .jb-pill {
+    border-color: var(--accent); transform: translateY(-1px);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent), 0 12px 26px -18px var(--shadow);
+  }
   .jb-btn:focus-visible { outline: none; }
   .jb-btn:focus-visible .jb-pill { outline: 2px solid var(--accent); outline-offset: 5px; }
-  @media (max-width: 600px) { .jb-btn { margin-bottom: 2.6rem; } .jb-t1 { letter-spacing: 1.6px; font-size: .78rem; } .jb-pill { padding: .7rem 1rem; } }
+  @media (max-width: 600px) { .jb-btn { margin-bottom: 2.6rem; } }
   @media (prefers-reduced-motion: reduce) { .jb-pill { transition: none; } }
   .jb-art .jb-note { fill: var(--bg); }
   .jb-ring { transform-box: view-box; transform-origin: 30px 30px; transition: transform .6s ease; }
@@ -899,6 +906,8 @@
         <a class="fb-btn" href="mailto:raffael.jomphe@gmail.com?subject=Kirtan%20%C4%80nanda%20Sa%E1%B9%85gam"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 7 L12 13 L20.2 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>raffael.jomphe@gmail.com</a>
         <a class="fb-btn" href="https://www.facebook.com/share/1CHtgdt8px/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Page Facebook</a>
       </div>
+
+      <hr class="f-rule ev-rule">
 
       <!-- ================= PROCHAIN KIRTAN ================= -->
       <div class="events">
