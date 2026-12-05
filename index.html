@@ -108,8 +108,11 @@
     mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
   }
   .deities-track, .deities-dup { display: flex; gap: 1.4rem; }
-  .deities-track { width: max-content; animation: deities-scroll 110s linear infinite; }
-  @keyframes deities-scroll { to { transform: translateX(calc(-50% - .7rem)); } }
+  /* La banderole est un vrai défilement horizontal : elle avance toute seule (script plus bas)
+     et on peut la faire glisser au doigt (ou au pavé tactile), avec l'élan naturel du téléphone. */
+  .deities { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .deities::-webkit-scrollbar { display: none; }
+  .deities-track { width: max-content; }
   img.deity {
     flex: none; display: block; width: 150px; height: 200px; object-fit: cover; box-sizing: border-box;
     padding: 4px; background: var(--bg-soft); border-radius: 75px 75px 12px 12px;
@@ -135,7 +138,6 @@
   @media (max-width: 560px) {
     .deities { padding-top: 2rem; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
     .deities-track, .deities-dup { gap: .75rem; }
-    @keyframes deities-scroll { to { transform: translateX(calc(-50% - .375rem)); } }
     img.deity { width: 26vw; height: 34.7vw; padding: 3px; border-radius: 13vw 13vw 9px 9px; }
   }
 
@@ -148,8 +150,7 @@
   /* Légende sur une seule ligne : la taille suit la largeur de l'écran */
   .inline-photo figcaption { margin-top: .7rem; font-weight: 400; font-size: min(.85rem, 2.85vw); line-height: 1.5; white-space: nowrap; color: var(--ink-soft); }
   @media (prefers-reduced-motion: reduce) {
-    .deities { overflow-x: auto; -webkit-mask: none; mask: none; padding-inline: 16px; }
-    .deities-track { animation: none; }
+    .deities { -webkit-mask: none; mask: none; padding-inline: 16px; }
     .deities-dup { display: none; }
   }
 
@@ -240,7 +241,7 @@
     transition: color .3s, border-color .3s;
   }
   a.soft:hover { color: var(--accent); }
-  .about .contact a.soft, .inline-photo figcaption a.soft { border-bottom: 0; padding-bottom: 0; }
+  .about .contact a.soft { border-bottom: 0; padding-bottom: 0; }
   .icon-link { white-space: nowrap; }
   .icon-link .ico { width: 1.05em; height: 1.05em; vertical-align: -0.17em; margin-right: .4em; color: var(--accent); }
 
@@ -857,6 +858,42 @@
         var c = im.cloneNode(); c.alt = ''; dup.appendChild(c);
       });
     })();
+    // Défilement : avance lentement toute seule ; un glissement du doigt la fait défiler (vite si on la lance),
+    // puis l'avance reprend après une courte pause. Trois séries identiques : on se tient dans celle du milieu
+    // et, une fois immobile, on y revient sans que ça se voie, ce qui donne une boucle sans fin dans les deux sens.
+    (function () {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var box = document.querySelector('.deities'), track = box.querySelector('.deities-track'),
+          dup = track.querySelector('.deities-dup'), dup2 = dup.cloneNode(true);
+      track.appendChild(dup2);
+      var SECONDS_PER_LOOP = 110, period = 0, pos = 0, last = 0, user = false, touching = false, idle;
+      function measure() {
+        period = dup.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      }
+      function wrap(x) { while (x < period) x += period; while (x >= 2 * period) x -= period; return x; }
+      function resume() {
+        if (touching) return;
+        pos = wrap(box.scrollLeft); box.scrollLeft = pos; user = false;
+      }
+      function userStart() { user = true; clearTimeout(idle); }
+      function userSettle() { clearTimeout(idle); idle = setTimeout(resume, 1200); }
+      box.addEventListener('touchstart', function () { touching = true; userStart(); }, { passive: true });
+      box.addEventListener('touchend', function () { touching = false; userSettle(); }, { passive: true });
+      box.addEventListener('touchcancel', function () { touching = false; userSettle(); }, { passive: true });
+      box.addEventListener('wheel', function () { userStart(); userSettle(); }, { passive: true });
+      box.addEventListener('scroll', function () { if (user) userSettle(); }, { passive: true });
+      function tick(t) {
+        var dt = last ? Math.min(t - last, 100) / 1000 : 0; last = t;
+        if (!user && period > 0) {
+          pos = wrap(pos + period / SECONDS_PER_LOOP * dt);
+          box.scrollLeft = pos;
+        }
+        requestAnimationFrame(tick);
+      }
+      measure(); pos = period; box.scrollLeft = pos;
+      window.addEventListener('resize', function () { var f = period ? (pos - period) / period : 0; measure(); pos = period + f * period; box.scrollLeft = pos; });
+      requestAnimationFrame(tick);
+    })();
     // Clic sur une déité : elle s'affiche en grand ; un clic n'importe où (ou Échap) referme.
     (function () {
       var view = document.createElement('div'), big = document.createElement('img'), timer;
@@ -890,7 +927,7 @@
 
       <figure class="inline-photo">
         <img src="partiecl.webp" alt="Les membres d’Ānanda Saṅgam réunis avec leurs instruments" width="1000" height="659" loading="lazy" decoding="async">
-        <figcaption>Une partie des membres du collectif Ānanda Saṅgam au <a class="soft" href="https://centrevie.com/" target="_blank" rel="noopener">Centre Vie</a></figcaption>
+        <figcaption>Une partie des membres du collectif Ānanda Saṅgam au Centre Vie</figcaption>
       </figure>
 
       <p>Le kirtan est semblable à un feu sacré que l’on allume ensemble. Portés par les chants et la musique de notre collectif, nous vous offrons un espace bienveillant, accueillant et sans jugement pour vous libérer de ce qui vous pèse, accueillir l’instant présent et repartir plus légers, libres et alignés avec votre essence véritable. Ensemble, nous élèverons nos voix et nos cœurs pour rejoindre une vibration harmonieuse qui transcende le temps et l’espace. Chacun est invité à y apporter sa propre couleur, en toute ouverture.</p>
