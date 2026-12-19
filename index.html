@@ -249,6 +249,8 @@
   .mus-list .by { display: block; margin: .25rem 0 .6rem; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); }
   .mus-list .ch { margin: 0 0 .5rem; font-weight: 700; font-size: 1.12rem; letter-spacing: .06em; word-spacing: .5em; color: var(--ink); }
   .mus-list .pt { font-weight: 400; font-size: .85rem; letter-spacing: .04em; word-spacing: normal; font-style: italic; color: var(--accent); margin-right: .3em; }
+  .mus-list .key { margin: -.2rem 0 .55rem; font-size: .82rem; font-style: italic; letter-spacing: .04em; color: var(--accent); }
+  .mus-list .key .orig { color: var(--ink-soft); }
   .mus-list .player { max-width: 400px; margin: 0 auto .9rem; text-align: left; }
   .mus-list .w { margin: 0; font-size: .98rem; line-height: 1.6; color: var(--ink); }
   /* Boutons : texte coloré sur fond clair, bordure couleur d'accent */
@@ -2317,16 +2319,11 @@
       <p class="acc-kicker">Section musiciens</p>
       <h2>Liste de pratique</h2>
       <ol class="mus-list">
-      <li data-mus="F6BcPj42bUg"><h3>Om Gam Ganapataye Namaha</h3><span class="by">Edo &amp; Jö</span><p class="ch">Bm D A</p><p class="w">Om Gam Ganapataye Namaha<br>Sharanam Ganesha<br>Ganesha Sharanam</p></li>
-      <li data-mus="E8554SACUr8"><h3>Om Namah Shivaya</h3><span class="by">Steve Gold</span><p class="ch">C F</p><p class="ch"><span class="pt">2e partie</span> Am G C Am G F</p><p class="w">Namo Namo<br>Om Namah Shivaya Om Shanti<br>Om Namah Shivaya Hari Om Namah Shivaya</p></li>
-      <li data-mus="p1kyYXK-coQ"><h3>Hare Krishna</h3><span class="by">Satyaa &amp; Pari</span><p class="ch">Dm C Dm Dm C Dm F C Dm</p><p class="w">Hare Krishna Hare Krishna<br>Krishna Krishna Hare Hare<br>Hare Rama Hare Rama<br>Rama Rama Hare Hare</p></li>
-      <li data-mus="OOHOHs12HFc"><h3>Aad Guray Nameh</h3><span class="by">Snatam Kaur</span><p class="ch">A D A F#m D A F#m D A F#m E A</p><p class="w">Aad Guray Nameh<br>Jugaad Guray Nameh<br>Sat Guray Nameh<br>Siri Guru Dayvay Nameh</p></li>
-      <li data-mus="8YcocxPjZ3o"><h3>Shankara Karunakara</h3><span class="by">Mooji</span><p class="ch">Am G F Am</p><p class="ch"><span class="pt">2e partie</span> Am C G Am</p><p class="w">Shankara Karunakara<br>Jagadeeshwara Parameshwara</p></li>
-      <li data-mus="FHNI79CL2Js"><h3>Ek Ong Kar Sat Nam Siri Wahe Guru</h3><span class="by">Snatam Kaur</span><p class="ch">Dm F C G</p><p class="w">Ek Ong Kar<br>Sat Nam<br>Siri Wahe Guru</p></li>
-      <li data-mus="C9IdlwdCIqE"><h3>Sita Ram</h3><span class="by">Adam Bauer</span><p class="ch">A F#m D E</p><p class="w">Sita Ram<br>Sri Ram Jai Ram Jai Jai Ram<br>Jaya Bajrangbali, Jaya Hanuman</p></li>
-      <li data-mus="_wf0CPZqaWA"><h3>Om Namo Amitabhaya</h3><span class="by">Kirsty Ka &amp; Immanuel</span><p class="ch">F Am G</p><p class="w">Om Namo Amitabhaya<br>Buddhaya, Dharmaya, Sanghaya</p></li>
-      <li data-mus="15qsLSDx4b0"><h3>Om Mani Padme Hum</h3><span class="by">Boris Grebenshikov</span><p class="ch">A D A A E A E A</p><p class="w">Om Mani Padme Hum</p></li>
-      <li data-mus="694WzLAMrUs"><h3>Mere Raam</h3><span class="by">Snatam Kaur</span><p class="ch"><span class="pt">Capo 3</span> G D C</p><p class="ch"><span class="pt">2e partie</span> G Bm C Am</p><p class="w">Mere Raam</p></li>
+      <li data-mus="F6BcPj42bUg"><h3>Om Gam Ganapataye Namaha</h3><span class="by">Edo &amp; Jö</span><p class="key">Tonalité Bm</p><p class="ch">Bm D A</p><p class="w">Om Gam Ganapataye Namaha<br>Sharanam Ganesha<br>Ganesha Sharanam</p></li>
+      <li data-mus="OOHOHs12HFc"><h3>Aad Guray Nameh</h3><span class="by">Snatam Kaur</span><p class="key">Tonalité A</p><p class="ch">A D A F#m D A F#m D A F#m E A</p><p class="w">Aad Guray Nameh<br>Jugaad Guray Nameh<br>Sat Guray Nameh<br>Siri Guru Dayvay Nameh</p></li>
+      <li data-mus="FHNI79CL2Js"><h3>Ek Ong Kar Sat Nam Siri Wahe Guru</h3><span class="by">Snatam Kaur</span><p class="key">Tonalité D dorien</p><p class="ch">Dm F C G</p><p class="w">Ek Ong Kar<br>Sat Nam<br>Siri Wahe Guru</p></li>
+      <li data-mus="p1kyYXK-coQ"><h3>Hare Krishna</h3><span class="by">Satyaa &amp; Pari</span><p class="key">Tonalité Dm</p><p class="ch">Dm C Dm Dm C Dm F C Dm</p><p class="w">Hare Krishna Hare Krishna<br>Krishna Krishna Hare Hare<br>Hare Rama Hare Rama<br>Rama Rama Hare Hare</p></li>
+      <li data-mus="_KmiW_kW-OU"><h3>Om Mani Peme Hung</h3><span class="by">Samanvaya Kirtan</span><p class="key">Tonalité D mixolydien <span class="orig">(original en G)</span></p><p class="ch">Am C Em D</p><p class="ch"><span class="pt">Pont</span> Am7 D7 Cmaj7 Em D</p><p class="w">Om Mani Peme Hung</p></li>
       </ol>
     </div>
   </div>
