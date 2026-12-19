@@ -177,6 +177,25 @@
   h2, .chant-title { text-wrap: balance; }
   .about .contact { font-size: .74rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); line-height: 1.5; }
   .about p.contact { margin-bottom: 0; }
+  /* ---------- Banderole d'annonce (tout en haut) ---------- */
+  .ann {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .9rem;
+    padding: .8rem 1rem calc(.8rem); text-decoration: none; text-align: center;
+    background: linear-gradient(180deg, #d22c22, #b51f17); color: #fff;
+    box-shadow: 0 6px 18px -10px rgba(120, 20, 10, .7); -webkit-tap-highlight-color: transparent;
+  }
+  .ann[hidden] { display: none; }
+  .ann-t { font: 800 1.12rem/1.2 "Mulish", sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+  .ann-more {
+    font: 700 .8rem/1 "Mulish", sans-serif; letter-spacing: .06em; padding: .42em .85em; border-radius: 999px;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.55); transition: background .25s;
+  }
+  .ann:hover .ann-more, .ann:focus-visible .ann-more { background: rgba(255,255,255,.3); }
+  .ann:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+  .ann-dot { width: .6rem; height: .6rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.8); animation: ann-pulse 1.8s ease-out infinite; }
+  @keyframes ann-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.75); } 80%, 100% { box-shadow: 0 0 0 .55rem rgba(255,255,255,0); } }
+  @media (prefers-reduced-motion: reduce) { .ann-dot { animation: none; } }
+  #prochain-kirtan { scroll-margin-top: 1.2rem; }
   /* ---------- Prochain kirtan ---------- */
   /* Prochain kirtan : sans encadré, posé directement sur la page */
   .events { max-width: 520px; margin: 0 auto; text-align: center; }
@@ -885,6 +904,17 @@
 </head>
 <body>
 
+<!-- ================= BANDEROLE : PROCHAIN KIRTAN ================= -->
+<!-- disparaît d'elle-même après la soirée (même heure de fin que la carte « Prochain Kirtan ») -->
+<a class="ann" id="ann" href="#prochain-kirtan" data-end="2027-01-29T02:00:00Z">
+  <span class="ann-dot" aria-hidden="true"></span>
+  <span class="ann-t">Kirtan le 28 janvier&nbsp;!</span>
+  <span class="ann-more">Voir les détails <span aria-hidden="true">→</span></span>
+</a>
+<script>
+  (function () { var a = document.getElementById('ann'); if (Date.now() > Date.parse(a.dataset.end)) a.hidden = true; })();
+</script>
+
 <!-- ================= NOM DU COLLECTIF ================= -->
 <header class="hero">
   <h1 class="sr-only">Ānanda Saṅgam — Kirtan à Québec</h1>
@@ -1035,7 +1065,7 @@
       <hr class="f-rule ev-rule">
 
       <!-- ================= PROCHAIN KIRTAN ================= -->
-      <div class="events">
+      <div class="events" id="prochain-kirtan">
         <img class="cal-yantra" src="ganyan.png" alt="Ganesh Yantra" width="300" height="300" loading="lazy">
         <h2>Prochain Kirtan</h2>
         <div class="ornament" aria-hidden="true"><span></span><svg class="diya-line" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3.5 C20.6 8.4 20.2 12 21.3 14.4 C22.2 16.4 25.8 16.4 26.7 14.4 C27.8 12 27.4 8.4 24 3.5 Z"/><path d="M24 9.6 C23 11.4 23 13.4 24 14.6 C25 13.4 25 11.4 24 9.6 Z"/><path d="M24 16.6 V19.4"/><path d="M6 19.4 H42 C40 25.6 33 28.8 24 28.8 C15 28.8 8 25.6 6 19.4 Z"/><path d="M19 28.8 L18 31 H30 L29 28.8"/></g></svg><span></span></div>
