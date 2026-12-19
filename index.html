@@ -193,6 +193,55 @@
   .event-list li { padding: 1.1rem 0; font-weight: 400; font-size: 1.08rem; line-height: 1.55; color: var(--ink); text-wrap: balance; }
   .event-list li:first-child { padding-top: 0; }
   .event-list li + li { border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+  /* ---------- Carte de la prochaine date ---------- */
+  .ev-card[hidden] { display: none; }
+  /* la carte est dans .about : on neutralise ses paragraphes justifiés */
+  .about .ev-card p { margin: 0; font-size: inherit; line-height: inherit; text-align: inherit; }
+  .ev-card {
+    text-align: left; background: #fffdf9; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 18px; padding: 1.5rem 1.5rem 1.4rem; box-shadow: 0 22px 40px -30px var(--shadow);
+  }
+  .ev-head { display: flex; align-items: center; gap: 1.1rem; padding-bottom: 1.15rem; border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+  .ev-date {
+    flex: none; width: 5.4rem; border-radius: 14px; overflow: hidden; text-align: center;
+    background: var(--bg); border: 1.5px solid var(--accent); display: flex; flex-direction: column;
+  }
+  .ev-dow { background: var(--accent); color: #fffdf9; font: 700 .66rem/1 "Mulish", sans-serif; letter-spacing: 2px; text-transform: uppercase; padding: .42rem 0 .38rem; }
+  .ev-day { font: 500 2.5rem/1 "EB Garamond", serif; color: var(--ink); padding-top: .35rem; }
+  .ev-mon { font: 400 .66rem/1.2 "Mulish", sans-serif; letter-spacing: .5px; color: var(--ink-soft); padding: .15rem .2rem .5rem; }
+  .ev-what h3 { margin: 0 0 .3rem; font: 500 1.4rem/1.2 "EB Garamond", serif; color: var(--ink); text-wrap: balance; }
+  .about .ev-card .ev-when { margin: 0; font-size: .98rem; line-height: 1.45; color: var(--ink); }
+  .ev-info { margin: 1.1rem 0 1.3rem; display: grid; gap: .8rem; }
+  .ev-info > div { display: grid; grid-template-columns: 6.6rem 1fr; gap: .8rem; align-items: baseline; }
+  .ev-info dt { font-size: .66rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .ev-info dd { margin: 0; font-size: .98rem; line-height: 1.45; color: var(--ink); }
+  .ev-map { display: inline-block; margin-top: .3rem; color: var(--accent); font-size: .9rem; text-underline-offset: 3px; }
+  .ev-book {
+    display: block; text-align: center; text-decoration: none; padding: .9em 1.4em; border-radius: 999px;
+    background: var(--accent); color: #fffdf9; font-weight: 700; font-size: 1rem; letter-spacing: .03em;
+    box-shadow: 0 12px 24px -16px var(--accent); transition: transform .25s, box-shadow .25s, filter .25s;
+  }
+  .ev-book:hover, .ev-book:focus-visible { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent), 0 14px 26px -16px var(--accent); }
+  .about .ev-card .ev-cal-label { margin: 1.15rem 0 .55rem; text-align: center; font-size: .66rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ink-soft); }
+  .ev-cal { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .ev-cal a {
+    display: flex; align-items: center; justify-content: center; gap: .45em; padding: .7em .6em; border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent); background: #fffdf9;
+    color: var(--ink); text-decoration: none; font-size: .9rem; white-space: nowrap; transition: border-color .25s, transform .25s;
+  }
+  .ev-cal a:hover, .ev-cal a:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+  .ev-cal svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
+  .ev-contact { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); text-align: center; font-size: .92rem; line-height: 1.5; color: var(--ink); }
+  .about .ev-card .ev-contact p { margin: 0 0 .25rem; }
+  .ev-contact a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .ev-tel { white-space: nowrap; }
+  .about .ev-card .ev-note { margin-top: .55rem; font-size: .84rem; font-style: italic; color: var(--ink-soft); }
+  @media (max-width: 420px) {
+    .ev-card { padding: 1.2rem 1.05rem 1.15rem; }
+    .ev-head { gap: .9rem; }
+    .ev-date { width: 4.8rem; }
+    .ev-info > div { grid-template-columns: 1fr; gap: .15rem; }
+  }
   /* Ganesh Yantra de « Prochain kirtan » */
   .cal-yantra {
     --w: clamp(170px, 34vw, 240px);
@@ -997,9 +1046,53 @@
         <img class="cal-yantra" src="ganyan.png" alt="Ganesh Yantra" width="300" height="300" loading="lazy">
         <h2>Prochain Kirtan</h2>
         <div class="ornament" aria-hidden="true"><span></span><svg class="diya-line" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3.5 C20.6 8.4 20.2 12 21.3 14.4 C22.2 16.4 25.8 16.4 26.7 14.4 C27.8 12 27.4 8.4 24 3.5 Z"/><path d="M24 9.6 C23 11.4 23 13.4 24 14.6 C25 13.4 25 11.4 24 9.6 Z"/><path d="M24 16.6 V19.4"/><path d="M6 19.4 H42 C40 25.6 33 28.8 24 28.8 C15 28.8 8 25.6 6 19.4 Z"/><path d="M19 28.8 L18 31 H30 L29 28.8"/></g></svg><span></span></div>
-        <ul class="event-list">
+        <!-- Prochaine date : la carte disparaît d'elle-même une fois la soirée passée (data-end, heure UTC),
+             et le message « date dévoilée bientôt » revient. Pour une nouvelle date : changer la carte,
+             le fichier .ics, le lien Google Agenda et le bloc JSON-LD plus bas. -->
+        <article class="ev-card" id="ev-next" data-end="2027-01-29T02:00:00Z" aria-labelledby="ev-title">
+          <div class="ev-head">
+            <time class="ev-date" datetime="2027-01-28T19:00-05:00"><span class="ev-dow">Jeudi</span><span class="ev-day">28</span><span class="ev-mon">janvier 2027</span></time>
+            <div class="ev-what">
+              <h3 id="ev-title">Kirtan avec Ānanda Saṅgam</h3>
+              <p class="ev-when">Jeudi 28 janvier 2027<br>de 19&nbsp;h à 21&nbsp;h</p>
+            </div>
+          </div>
+          <dl class="ev-info">
+            <div><dt>Lieu</dt><dd>3291, chemin Sainte-Foy, suite&nbsp;116<br>Québec (Québec) G1X&nbsp;3E1<br><a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=3291%20chemin%20Sainte-Foy%20suite%20116%20Qu%C3%A9bec%20G1X%203E1" target="_blank" rel="noopener">Voir sur Google Maps</a></dd></div>
+            <div><dt>Animé par</dt><dd>Ānanda Saṅgam</dd></div>
+            <div><dt>Contribution</dt><dd>30&nbsp;$</dd></div>
+          </dl>
+          <a class="ev-book" href="mailto:centreuniverssoi@gmail.com?subject=R%C3%A9servation%20%E2%80%93%20Kirtan%20%C4%80nanda%20Sa%E1%B9%85gam%2C%2028%20janvier%202027&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20ma%20place%20pour%20le%20kirtan%20du%20jeudi%2028%20janvier%202027%20(19%20h%20%C3%A0%2021%20h).%0A%0ANom%20%3A%20%0ANombre%20de%20places%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci%20!">Je réserve ma place</a>
+          <p class="ev-cal-label">Ajouter à mon calendrier</p>
+          <div class="ev-cal">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kirtan%20avec%20%C4%80nanda%20Sa%E1%B9%85gam&amp;dates=20270128T190000/20270128T210000&amp;ctz=America/Toronto&amp;location=3291%2C%20chemin%20Sainte-Foy%2C%20suite%20116%2C%20Qu%C3%A9bec%20(Qu%C3%A9bec)%20G1X%203E1&amp;details=Kirtan%20(chants%20d%C3%A9votionnels)%20anim%C3%A9%20par%20%C4%80nanda%20Sa%E1%B9%85gam.%20Contribution%20%3A%2030%20%24.%20Inscription%20%3A%20centreuniverssoi%40gmail.com%20ou%20418%20353-3503." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Google Agenda</a>
+            <a href="kirtan-2027-01-28.ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>iPhone · Outlook</a>
+          </div>
+          <div class="ev-contact">
+            <p>Pour inscription ou information&nbsp;:</p>
+            <p><a href="mailto:centreuniverssoi@gmail.com">centreuniverssoi@gmail.com</a></p>
+            <p><a class="ev-tel" href="tel:+14183533503">418&nbsp;353&#8209;3503</a></p>
+            <p class="ev-note">Il est préférable de vous inscrire à l’avance pour réserver votre place.</p>
+          </div>
+        </article>
+        <ul class="event-list" id="ev-empty" hidden>
           <li class="event-empty"><span>Le groupe vous prépare un moment magique,<br>la date sera dévoilée bientôt&nbsp;!</span></li>
         </ul>
+        <script>
+          (function () { // soirée passée : on remet le message d'attente
+            var c = document.getElementById('ev-next');
+            if (c && Date.now() > Date.parse(c.dataset.end)) { c.hidden = true; document.getElementById('ev-empty').hidden = false; }
+          })();
+        </script>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"Event","name":"Kirtan avec Ānanda Saṅgam",
+         "startDate":"2027-01-28T19:00-05:00","endDate":"2027-01-28T21:00-05:00",
+         "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+         "location":{"@type":"Place","name":"3291, chemin Sainte-Foy, suite 116","address":{"@type":"PostalAddress","streetAddress":"3291, chemin Sainte-Foy, suite 116","addressLocality":"Québec","addressRegion":"QC","postalCode":"G1X 3E1","addressCountry":"CA"}},
+         "organizer":{"@type":"PerformingGroup","name":"Ānanda Saṅgam"},"performer":{"@type":"PerformingGroup","name":"Ānanda Saṅgam"},
+         "offers":{"@type":"Offer","price":"30","priceCurrency":"CAD","availability":"https://schema.org/InStock"},
+         "description":"Kirtan (chants dévotionnels) animé par Ānanda Saṅgam. Inscription : centreuniverssoi@gmail.com ou 418 353-3503."}
+        </script>
       </div>
     </div>
   </section>

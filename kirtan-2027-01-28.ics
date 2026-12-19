@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ananda Sangam//Kirtan//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kirtan-2027-01-28@ananda-sangam
+DTSTAMP:20261219T120000Z
+DTSTART:20270129T000000Z
+DTEND:20270129T020000Z
+SUMMARY:Kirtan avec Ānanda Saṅgam
+LOCATION:3291\, chemin Sainte-Foy\, suite 116\, Québec (Québec) G1X 3E1
+DESCRIPTION:Kirtan (chants dévotionnels) animé par Ānanda Saṅgam.\nCon
+ tribution : 30 $.\nInscription ou information : centreuniverssoi@gmail.com
+  ou 418 353-3503.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kirtan avec Ānanda Saṅgam demain soir
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
