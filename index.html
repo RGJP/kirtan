@@ -208,6 +208,7 @@
   .ev-info > div { display: grid; grid-template-columns: 6.6rem 1fr; gap: .8rem; align-items: baseline; }
   .ev-info dt { font-size: .66rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); font-weight: 700; }
   .ev-info dd { margin: 0; font-size: .98rem; line-height: 1.45; color: var(--ink); }
+  .ev-venue { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
   .ev-map { display: inline-block; margin-top: .3rem; color: var(--accent); font-size: .9rem; text-underline-offset: 3px; }
   .ev-book {
     display: block; text-align: center; text-decoration: none; padding: .9em 1.4em; border-radius: 999px;
@@ -1048,13 +1049,13 @@
             </div>
           </div>
           <dl class="ev-info">
-            <div><dt>Lieu</dt><dd>3291, chemin Sainte-Foy, suite&nbsp;116<br>Québec (Québec) G1X&nbsp;3E1<br><a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=3291%20chemin%20Sainte-Foy%20suite%20116%20Qu%C3%A9bec%20G1X%203E1" target="_blank" rel="noopener">Voir sur Google Maps</a></dd></div>
+            <div><dt>Lieu</dt><dd><a class="ev-venue" href="https://www.centreuniverssoi.com/" target="_blank" rel="noopener">Centre Univers Soi</a><br>3291, chemin Sainte-Foy, suite&nbsp;116<br>Québec (Québec) G1X&nbsp;3E1<br><a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=3291%20chemin%20Sainte-Foy%20suite%20116%20Qu%C3%A9bec%20G1X%203E1" target="_blank" rel="noopener">Voir sur Google Maps</a></dd></div>
             <div><dt>Contribution</dt><dd>30&nbsp;$</dd></div>
           </dl>
           <a class="ev-book" href="mailto:centreuniverssoi@gmail.com?subject=R%C3%A9servation%20%E2%80%93%20Kirtan%20%C4%80nanda%20Sa%E1%B9%85gam%2C%2028%20janvier%202027&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20ma%20place%20pour%20le%20kirtan%20du%20jeudi%2028%20janvier%202027%20(19%20h%20%C3%A0%2021%20h).%0A%0ANom%20%3A%20%0ANombre%20de%20places%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci%20!">Je réserve ma place</a>
           <p class="ev-cal-label">Ajouter à mon calendrier</p>
           <div class="ev-cal">
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kirtan%20avec%20%C4%80nanda%20Sa%E1%B9%85gam&amp;dates=20270128T190000/20270128T210000&amp;ctz=America/Toronto&amp;location=3291%2C%20chemin%20Sainte-Foy%2C%20suite%20116%2C%20Qu%C3%A9bec%20(Qu%C3%A9bec)%20G1X%203E1&amp;details=Kirtan%20(chants%20d%C3%A9votionnels)%20anim%C3%A9%20par%20%C4%80nanda%20Sa%E1%B9%85gam.%20Contribution%20%3A%2030%20%24.%20Inscription%20%3A%20centreuniverssoi%40gmail.com%20ou%20418%20353-3503." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Google Agenda</a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kirtan%20avec%20%C4%80nanda%20Sa%E1%B9%85gam&amp;dates=20270128T190000/20270128T210000&amp;ctz=America/Toronto&amp;location=Centre%20Univers%20Soi%2C%203291%2C%20chemin%20Sainte-Foy%2C%20suite%20116%2C%20Qu%C3%A9bec%20(Qu%C3%A9bec)%20G1X%203E1&amp;details=Kirtan%20(chants%20d%C3%A9votionnels)%20anim%C3%A9%20par%20%C4%80nanda%20Sa%E1%B9%85gam.%20Contribution%20%3A%2030%20%24.%20Inscription%20%3A%20centreuniverssoi%40gmail.com%20ou%20418%20353-3503." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Google Agenda</a>
             <a href="kirtan-2027-01-28.ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>iPhone · Outlook</a>
           </div>
           <div class="ev-contact">
@@ -1077,7 +1078,7 @@
         {"@context":"https://schema.org","@type":"Event","name":"Kirtan avec Ānanda Saṅgam",
          "startDate":"2027-01-28T19:00-05:00","endDate":"2027-01-28T21:00-05:00",
          "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
-         "location":{"@type":"Place","name":"3291, chemin Sainte-Foy, suite 116","address":{"@type":"PostalAddress","streetAddress":"3291, chemin Sainte-Foy, suite 116","addressLocality":"Québec","addressRegion":"QC","postalCode":"G1X 3E1","addressCountry":"CA"}},
+         "location":{"@type":"Place","name":"Centre Univers Soi","url":"https://www.centreuniverssoi.com/","address":{"@type":"PostalAddress","streetAddress":"3291, chemin Sainte-Foy, suite 116","addressLocality":"Québec","addressRegion":"QC","postalCode":"G1X 3E1","addressCountry":"CA"}},
          "organizer":{"@type":"PerformingGroup","name":"Ānanda Saṅgam"},"performer":{"@type":"PerformingGroup","name":"Ānanda Saṅgam"},
          "offers":{"@type":"Offer","price":"30","priceCurrency":"CAD","availability":"https://schema.org/InStock"},
          "description":"Kirtan (chants dévotionnels) animé par Ānanda Saṅgam. Inscription : centreuniverssoi@gmail.com ou 418 353-3503."}
