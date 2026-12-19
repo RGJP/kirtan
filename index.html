@@ -201,14 +201,7 @@
     text-align: left; background: #fffdf9; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
     border-radius: 18px; padding: 1.5rem 1.5rem 1.4rem; box-shadow: 0 22px 40px -30px var(--shadow);
   }
-  .ev-head { display: flex; align-items: center; gap: 1.1rem; padding-bottom: 1.15rem; border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
-  .ev-date {
-    flex: none; width: 5.4rem; border-radius: 14px; overflow: hidden; text-align: center;
-    background: var(--bg); border: 1.5px solid var(--accent); display: flex; flex-direction: column;
-  }
-  .ev-dow { background: var(--accent); color: #fffdf9; font: 700 .66rem/1 "Mulish", sans-serif; letter-spacing: 2px; text-transform: uppercase; padding: .42rem 0 .38rem; }
-  .ev-day { font: 500 2.5rem/1 "EB Garamond", serif; color: var(--ink); padding-top: .35rem; }
-  .ev-mon { font: 400 .66rem/1.2 "Mulish", sans-serif; letter-spacing: .5px; color: var(--ink-soft); padding: .15rem .2rem .5rem; }
+  .ev-head { text-align: center; padding-bottom: 1.15rem; border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
   .about .ev-card .ev-when { font: 500 1.5rem/1.2 "EB Garamond", serif; color: var(--ink); text-wrap: balance; }
   .about .ev-card .ev-hours { margin-top: .3rem; font-size: 1.05rem; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
   .ev-info { margin: 1.1rem 0 1.3rem; display: grid; gap: .8rem; }
@@ -238,8 +231,6 @@
   .about .ev-card .ev-note { margin-top: .55rem; font-size: .84rem; font-style: italic; color: var(--ink-soft); }
   @media (max-width: 420px) {
     .ev-card { padding: 1.2rem 1.05rem 1.15rem; }
-    .ev-head { gap: .9rem; }
-    .ev-date { width: 4.8rem; }
     .ev-info > div { grid-template-columns: 1fr; gap: .15rem; }
   }
   /* Ganesh Yantra de « Prochain kirtan » */
@@ -1051,9 +1042,8 @@
              le fichier .ics, le lien Google Agenda et le bloc JSON-LD plus bas. -->
         <article class="ev-card" id="ev-next" data-end="2027-01-29T02:00:00Z" aria-labelledby="ev-title">
           <div class="ev-head">
-            <time class="ev-date" datetime="2027-01-28T19:00-05:00"><span class="ev-dow">Jeudi</span><span class="ev-day">28</span><span class="ev-mon">janvier 2027</span></time>
             <div class="ev-what">
-              <p class="ev-when" id="ev-title">Jeudi 28 janvier 2027</p>
+              <p class="ev-when" id="ev-title"><time datetime="2027-01-28T19:00-05:00">Jeudi 28 janvier 2027</time></p>
               <p class="ev-hours">de 19&nbsp;h à 21&nbsp;h</p>
             </div>
           </div>
