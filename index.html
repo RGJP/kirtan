@@ -242,6 +242,7 @@
   .mus-list li:first-child { border-top: 0; padding-top: .2rem; }
   .mus-list h3 { margin: 0; font-family: "EB Garamond", serif; font-weight: 400; font-size: 1.35rem; line-height: 1.2; }
   .mus-list h3::before { content: counter(mus) ". "; color: var(--accent); }
+  .mus-list h3[data-n]::before { content: attr(data-n) ". "; }
   .mus-list .by { display: block; margin: .25rem 0 .6rem; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); }
   .mus-list .ch { margin: 0 0 .5rem; font-weight: 700; font-size: 1.12rem; letter-spacing: .06em; word-spacing: .5em; color: var(--ink); }
   .mus-list .pt { font-weight: 400; font-size: .85rem; letter-spacing: .04em; word-spacing: normal; font-style: italic; color: var(--accent); margin-right: .3em; }
@@ -339,6 +340,16 @@
     font-family: "EB Garamond", serif; font-weight: 500;
     font-size: 1.35rem; color: var(--ink);
   }
+  /* ---------- Numéro du chant (ordre du répertoire) : « on fait le 56 » ---------- */
+  .chant figcaption:has(> .chant-num) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .8rem; row-gap: .1rem; align-content: start; }
+  .chant figcaption:has(> .chant-num) > .chant-title, .chant figcaption:has(> .chant-num) > .chant-artist { grid-column: 2; }
+  .chant-num {
+    grid-row: 1 / span 2; align-self: center; box-sizing: border-box;
+    min-width: 2.6rem; height: 2.6rem; padding: 0 .45rem; border-radius: 999px;
+    display: grid; place-items: center; border: 1.5px solid var(--accent); color: var(--accent);
+    font: 700 1.05rem/1 "Mulish", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0;
+  }
+  .find-list .n { font: 700 .95rem/1 "Mulish", sans-serif; color: var(--accent); font-variant-numeric: tabular-nums; margin-right: .45rem; }
   .chant-artist {
     font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft);
   }
@@ -2315,6 +2326,25 @@
 </div>
 
 <script>
+  // Numéros des chants : chaque chant du répertoire porte son numéro (1, 2, 3… dans l'ordre de la page),
+  // affiché sur sa carte, dans la recherche, les accords, les paroles et la liste de pratique,
+  // pour pouvoir dire simplement aux musiciens « on fait le 56 ». Posé avant tout le reste, pour que les
+  // copies des cartes (Ma liste, kirtan en continu) le gardent aussi.
+  (function () {
+    var num = {};
+    document.querySelectorAll('.chants .players > .chant[data-id]').forEach(function (card, i) {
+      var n = String(i + 1), cap = card.querySelector('figcaption'), b = document.createElement('span');
+      card.dataset.n = n; num[card.dataset.id] = n;
+      b.className = 'chant-num'; b.textContent = n; b.setAttribute('aria-label', 'Chant numéro ' + n);
+      cap.insertBefore(b, cap.firstChild);
+    });
+    document.querySelectorAll('.mus-list li[data-mus]').forEach(function (li) {
+      var h = li.querySelector('h3'); if (h && num[li.dataset.mus]) h.dataset.n = num[li.dataset.mus];
+    });
+    window.chantNum = function (card) { return card && card.dataset.n ? card.dataset.n + '. ' : ''; };
+  })();
+</script>
+<script>
   // Lecteur audio : un seul élément <audio> partagé, fichiers locaux dans exc/ (rien n'est chargé avant le clic)
   (function () {
     var audio = new Audio(), cur = null, seeking = false;
@@ -2898,7 +2928,7 @@
       var id = card.dataset.id, req = ++accReq;
       accCard = card; accData = null; accFollow = true;
       try { accTr = +localStorage.getItem('acc-tr-' + id) || 0; } catch (err) { accTr = 0; }
-      document.getElementById('acc-title').textContent = card.querySelector('.chant-title').textContent;
+      document.getElementById('acc-title').textContent = window.chantNum(card) + card.querySelector('.chant-title').textContent;
       acc.querySelector('.acc-artist').textContent = card.querySelector('.chant-artist').textContent;
       accState('Chargement des accords…');
       acc.hidden = false; acc.classList.add('open'); acc.scrollTop = 0;
@@ -2985,7 +3015,7 @@
     }
     function openLyr(card) {
       var id = card.dataset.id, req = ++lyrReq;
-      document.getElementById('lyr-title').textContent = card.querySelector('.chant-title').textContent;
+      document.getElementById('lyr-title').textContent = window.chantNum(card) + card.querySelector('.chant-title').textContent;
       lyr.querySelector('.acc-artist').textContent = card.querySelector('.chant-artist').textContent;
       lyrState('Chargement des paroles…');
       lyr.hidden = false; lyr.classList.add('open'); lyr.scrollTop = 0;
@@ -3159,7 +3189,7 @@
     var norm = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
     var cards = Array.prototype.map.call(document.querySelectorAll('.chants .chant[data-id]'), function (c) {
       var t = c.querySelector('.chant-title').textContent, a = c.querySelector('.chant-artist').textContent;
-      return { el: c, id: c.dataset.id, t: t, a: a, key: norm(t + ' ' + a), lyr: null, lines: [] };
+      return { el: c, id: c.dataset.id, n: c.dataset.n || '', t: t, a: a, key: norm(t + ' ' + a), lyr: null, lines: [] };
     });
     var hits = [], sel = -1, loading = false;
     // Paroles : chargées une fois (paroles/<id>.txt) pour chercher aussi dans le texte des chants
@@ -3194,6 +3224,8 @@
       var words = q.split(' ');
       var has = function (k) { return k && words.every(function (w) { return k.indexOf(w) !== -1; }); };
       hits = cards.filter(function (c) { return has(c.key); });
+      // un numéro tapé (« 56 ») : ce chant-là en tête
+      if (/^\d+$/.test(q)) { var byN = cards.filter(function (c) { return c.n === q; }); hits = byN.concat(hits.filter(function (c) { return byN.indexOf(c) === -1; })); }
       cards.forEach(function (c) { if (hits.indexOf(c) === -1 && has(c.lyr)) { c.snip = bestLine(c, words); hits.push(c); } else c.snip = ''; });
       if (!hits.length) {
         var none = document.createElement('li'); none.className = 'none'; none.textContent = 'Aucun chant trouvé';
@@ -3202,6 +3234,7 @@
       hits.forEach(function (c, k) {
         var li = document.createElement('li'); li.id = 'find-opt-' + k; li.setAttribute('role', 'option');
         var t = document.createElement('span'); t.className = 't'; t.textContent = c.t;
+        if (c.n) { var nb = document.createElement('span'); nb.className = 'n'; nb.textContent = c.n; t.insertBefore(nb, t.firstChild); }
         var a = document.createElement('span'); a.className = 'a'; a.textContent = c.a;
         li.appendChild(t); li.appendChild(a);
         if (c.snip) { var l = document.createElement('span'); l.className = 'l'; l.textContent = '« ' + c.snip + ' »'; li.appendChild(l); }
